@@ -187,10 +187,10 @@ document.addEventListener('DOMContentLoaded', function () {
             // Wait a tick or check current state. 
             // Actually, we can just check the current text to decide the next text.
 
-            if (readMoreTextSpan.textContent.trim() === 'Leer más') {
-                readMoreTextSpan.textContent = 'Leer menos';
+            if (readMoreTextSpan.textContent.trim().includes('Conoce')) {
+                readMoreTextSpan.textContent = 'Ver menos';
             } else {
-                readMoreTextSpan.textContent = 'Leer más';
+                readMoreTextSpan.textContent = 'Conoce nuestro enfoque';
             }
         });
     }

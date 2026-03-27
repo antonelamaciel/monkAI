@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
 </head>
 <body>
 
@@ -48,8 +50,15 @@
             <h1 class="display-3 fw-bold mb-3 text-dark-blue animate-up" data-i18n="heroTitle">MonkAI</h1>
             <h2 class="h2 mb-4 text-primary animate-up delay-100" data-i18n="heroSubtitle">Empresa de Desarrolladores Web</h2>
             <h4 class="h4 lead mb-1 text-dark-blue animate-up delay-200" data-i18n="heroText">Conseguí tu propia página web de forma rápida, ideal para uso personal, profesional o empresarial.</h4>
-            <small class="delay-200 animate-up mb-5 pb-5 text-dark-blue">Tiendas online, sistemas administrativos, portafolios digital, invitaciones a eventos, etc </small> <br>
-            <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 animate-up delay-300 shadow-sm" data-i18n="heroBtn">Contáctanos</a>
+            <div class="hero-description-container mb-5 mt-4">
+                <p class="hero-description-text animate-up delay-200" data-i18n="heroTextSub">
+                    <span class="animate-item">Tiendas online,</span>
+                    <span class="animate-item">sistemas administrativos,</span>
+                    <span class="animate-item">portafolios digital,</span>
+                    <span class="animate-item">invitaciones a eventos, etc</span>
+                </p>
+            </div>
+            <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-5 pb-2 animate-up delay-300 shadow-sm" data-i18n="heroBtn">Contáctanos</a>
         </div>
         <!-- Abstract Background Shapes -->
         <div class="shape shape-1"></div>
@@ -82,12 +91,23 @@
                             <p class="lead text-muted mb-3" data-i18n="aboutText1">En MonkAI nos dedicamos a transformar ideas en <b>realidad digital.</b> Somos expertos en desarrollo web, ofreciendo soluciones que combinan estética moderna con funcionalidad.</p>
                             
                             <div id="about-more-text" class="collapse">
-                                <p class="text-muted mb-0" data-i18n="aboutText2">Nuestro enfoque minimalista asegura que tu mensaje llegue <b>claro y directo,</b> sin distracciones innecesarias, pero con el <b>impacto visual</b> que tu marca merece.</p>
+                                <hr class="my-4 opacity-10">
+                                <div class="about-more-wrapper">
+                                    <p class="text-muted mb-3" data-i18n="aboutText2">
+                                        Nuestro enfoque minimalista asegura que tu mensaje llegue <b>claro y directo,</b> sin distracciones innecesarias, pero con el <b>impacto visual</b> que tu marca merece.
+                                    </p>
+                                    <p class="text-muted mb-0" data-i18n="aboutText3">
+                                        Trabajamos codo a codo contigo para entender tus objetivos técnicos y comerciales, asegurando que el producto final no solo sea bonito, sino <b>altamente funcional.</b>
+                                    </p>
+                                </div>
                             </div>
                             
-                            <button id="read-more-btn" class="btn btn-link p-0 mt-2 text-primary fw-bold text-decoration-none d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#about-more-text" aria-expanded="false" aria-controls="about-more-text">
-                                <span data-i18n="readMore">Leer más</span> <i class="bi bi-chevron-down ms-2 transition-icon"></i>
-                            </button>
+                            <div class="mt-4 text-center">
+                                <button id="read-more-btn" class="btn btn-outline-primary rounded-pill px-4 py-2 d-inline-flex align-items-center transition-all shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#about-more-text" aria-expanded="false" aria-controls="about-more-text">
+                                    <span data-i18n="readMore">Conoce nuestro enfoque</span> 
+                                    <i class="bi bi-arrow-down-short ms-2 fs-5 transition-icon"></i>
+                                </button>
+                            </div>
                         </div>
                         <!-- Decorative blob for the card -->
                         <div class="blob-decoration blob-card-about"></div>
@@ -117,8 +137,8 @@
     </section>
 
     <!-- Services - Modern & Colorful (Refined Layout) -->
-    <section id="services" class="py-5 bg-light position-relative">
-        <div class="container py-5">
+    <section id="services" class="py-2 bg-light position-relative">
+        <div class="container py-2">
             <div class="text-center mb-5 animate-up">
                 <h2 class="display-4 fw-bold text-dark-blue" data-i18n="servicesTitle">Impulsa tu presencia digital</h2>
                 <p class="lead text-dark-blue mx-auto" style="max-width: 600px;" data-i18n="servicesText">Elegí el plan perfecto para vos entre estos servicios. <br> O bien contactanos para consultar por otros proyectos! </p>
