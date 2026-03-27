@@ -812,6 +812,21 @@ body {
     color: white;
 }
 
+.lang-toggle-btn {
+    bottom: 30px;
+    left: 100px;
+    /* Positioned to the right of the Back to Top button */
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.lang-toggle-btn:hover {
+    background-color: var(--color-secondary);
+    transform: scale(1.1);
+}
+
 .back-to-top {
     bottom: 30px;
     left: 30px;
