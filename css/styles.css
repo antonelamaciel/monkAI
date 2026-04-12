@@ -56,7 +56,7 @@ body {
     background-color: var(--color-bg-light) !important;
 }
 
-.text-info {
+.text-info, .text-accent {
     color: var(--color-accent) !important;
     /* Gold/Yellow instead of Cyan */
 }
@@ -189,6 +189,101 @@ body {
 .nav-link:hover::after {
     width: 100%;
 }
+
+/* Dropdown Custom Styles */
+.dropdown-menu-custom {
+    min-width: 320px;
+    padding: 1rem;
+    border-radius: 1.25rem !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 140, 0, 0.2) !important;
+    transform: translateY(15px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: block !important;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dropdown:hover .dropdown-menu-custom,
+.dropdown-menu-custom.show {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.dropdown-item {
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+    margin-bottom: 0.5rem;
+}
+
+.dropdown-item:last-child {
+    margin-bottom: 0;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 140, 0, 0.05);
+    transform: translateX(5px);
+}
+
+.dropdown-item:active {
+    background-color: var(--color-primary);
+    color: white !important;
+}
+
+.dropdown-item:active .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.icon-box-sm {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+body.dark-mode .dropdown-menu-custom {
+    background: rgba(30, 30, 30, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .dropdown-item .fw-bold {
+    color: #ffffff !important;
+}
+
+body.dark-mode .dropdown-item small {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body.dark-mode .icon-box-sm {
+    opacity: 0.9;
+}
+
+body.dark-mode .bg-primary-subtle {
+    background-color: rgba(255, 140, 0, 0.2) !important;
+}
+
+body.dark-mode .bg-secondary-subtle {
+    background-color: rgba(205, 92, 92, 0.2) !important;
+}
+
+body.dark-mode .bg-accent-subtle {
+    background-color: rgba(255, 215, 0, 0.2) !important;
+}
+
+
 
 /* Hero Section */
 #home {
