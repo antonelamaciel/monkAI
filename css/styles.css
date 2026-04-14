@@ -56,7 +56,8 @@ body {
     background-color: var(--color-bg-light) !important;
 }
 
-.text-info, .text-accent {
+.text-info,
+.text-accent {
     color: var(--color-accent) !important;
     /* Gold/Yellow instead of Cyan */
 }
@@ -175,19 +176,32 @@ body {
     color: var(--color-primary);
 }
 
-.nav-link::after {
+.nav-link::before {
     content: '';
     position: absolute;
     width: 0;
     height: 2px;
     bottom: 0;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
     background-color: var(--color-primary);
     transition: width 0.3s ease;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::before,
+.nav-link.show::before {
     width: 100%;
+}
+
+/* Special rule for dropdown toggle: shrink line if menu is closed even if hovering */
+.dropdown-toggle:not(.show):not(:hover)::before {
+    width: 0;
+}
+
+@media (max-width: 991.98px) {
+    .dropdown-toggle:not(.show)::before {
+        width: 0 !important;
+    }
 }
 
 /* Dropdown Custom Styles */
@@ -198,21 +212,34 @@ body {
     background: rgba(255, 255, 255, 0.8) !important;
     backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 140, 0, 0.2) !important;
-    transform: translateY(15px);
+    transform: scale(0.95);
     opacity: 0;
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-    display: block !important;
+    /* display: block !important removed to prevent space issues on mobile */
     visibility: hidden;
     pointer-events: none;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
 }
 
-.dropdown:hover .dropdown-menu-custom,
+@media (min-width: 992px) {
+    .dropdown-menu-custom {
+        display: block !important;
+    }
+
+    .dropdown:hover .dropdown-menu-custom {
+        transform: scale(1);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
 .dropdown-menu-custom.show {
-    transform: translateY(0);
+    transform: scale(1);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    display: block !important;
 }
 
 .dropdown-item {
@@ -1123,6 +1150,50 @@ body.dark-mode .item-2 i {
     .theme-toggle-btn {
         right: 80px;
         bottom: 20px;
+    }
+
+    /* Mobile Dropdown Fixes */
+    .dropdown-menu-custom {
+        min-width: 100%;
+        position: relative !important;
+        float: none;
+        transform: scale(0.95) !important;
+        opacity: 0;
+        visibility: hidden;
+        display: block !important;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        background: rgba(0, 0, 0, 0.03) !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    body.dark-mode .dropdown-menu-custom {
+        background: rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .dropdown-menu-custom.show {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1) !important;
+        max-height: 500px;
+        padding: 1rem !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .dropdown-menu-custom .dropdown-item {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+        background: transparent !important;
+    }
+
+    .dropdown-menu-custom .dropdown-item:active {
+        background: var(--color-primary) !important;
     }
 }
 
