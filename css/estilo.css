@@ -339,7 +339,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 /* Cómo trabaja: pasos ilustrados sobre el atardecer */
 .proceso{position:relative;overflow:clip;background:#ffcf85;padding:clamp(72px,6.6vw,108px) var(--margen) clamp(88px,7.6vw,124px)}
 .proceso::before{content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:#ffb866;opacity:.55;pointer-events:none}
-.proceso__titulo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;position:relative;z-index:1}
+.proceso__titulo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:relative;z-index:1}
 .proceso h2{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:.95;letter-spacing:-.045em;max-width:9em}
 .proceso__raya{position:relative;white-space:nowrap}
 .proceso__raya::after{content:"";position:absolute;left:.02em;right:.06em;bottom:-.06em;height:.13em;border-radius:99px;background:var(--naranja);transform:rotate(-1.2deg)}
