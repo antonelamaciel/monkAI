@@ -431,11 +431,15 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 /* Preguntas: de noche, con bichitos de luz */
 .preguntas{--agua:0px;--arboles:clamp(40px,4.6vw,72px);--vuelo:clamp(150px,15vw,230px);position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--papel);padding:clamp(80px,10vw,160px) var(--margen) calc(var(--vuelo) + var(--arboles)*.4)}
 .preguntas h2{font-size:clamp(3rem,7.2vw,7.4rem);line-height:.88;letter-spacing:-.05em}
-.preguntas dl{margin-top:clamp(40px,5vw,70px)}
-.preguntas dl>div{padding:clamp(22px,2.6vw,38px) 0;border-top:2px solid #4a3a2c}
-.preguntas dl>div:last-child{border-bottom:2px solid #4a3a2c}
-.preguntas dt{font:720 clamp(1.55rem,2.9vw,2.9rem)/1.02 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.04em;text-wrap:balance}
-.preguntas dd{margin-top:12px;max-width:36em;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.45;color:#f3e6cf}
+.preguntas .faq{margin-top:clamp(40px,5vw,70px)}
+.preguntas details{padding:clamp(22px,2.6vw,38px) 0;border-top:2px solid #4a3a2c}
+.preguntas details:last-child{border-bottom:2px solid #4a3a2c}
+.preguntas summary{display:flex;justify-content:space-between;align-items:baseline;gap:1em;cursor:pointer;list-style:none;font:720 clamp(1.55rem,2.9vw,2.9rem)/1.02 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:'+';flex:none;font:400 .75em/1 Outfit,sans-serif;color:var(--naranja)}
+.preguntas details[open] summary::after{content:'−'}
+.preguntas summary:focus-visible{outline:2px solid var(--naranja);outline-offset:6px}
+.preguntas .faq p{margin-top:12px;max-width:36em;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.45;color:#f3e6cf}
 .bichitos{position:absolute;left:0;right:0;bottom:0;height:var(--vuelo);z-index:-1;overflow:hidden;pointer-events:none}
 .bichitos i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff0c4;box-shadow:0 0 6px 2px #ffc46b,0 0 26px 11px #fe780570;animation:vaga var(--t) ease-in-out infinite alternate,brilla var(--b) ease-in-out infinite}
 @keyframes vaga{to{transform:translate(var(--dx),var(--dy))}}
@@ -443,7 +447,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @media (min-width:901px){
   .preguntas{display:grid;grid-template-columns:.72fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
   .preguntas h2{position:sticky;top:calc(var(--cabecera) + 60px)}
-  .preguntas dl{margin-top:8px}
+  .preguntas .faq{margin-top:8px}
 }
 
 /* Contacto: vuelve a amanecer */
