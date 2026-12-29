@@ -204,10 +204,10 @@
         x = 60 + 13 * Math.sin(f);
         g = 90 - Math.atan(13 * 2 * Math.PI / 420 * Math.cos(f)) * 180 / Math.PI;
       } else {
-        const e = caja.width / 1440, k = donde * N, i = Math.min(N - 1, Math.floor(k)), r = k - i, a = puntos[i], b = puntos[i + 1];
-        x = (a[0] + (b[0] - a[0]) * r) * e; y = (a[1] + (b[1] - a[1]) * r) * e;
+        const e = caja.width / 1440, ey = caja.height / 1620, k = donde * N, i = Math.min(N - 1, Math.floor(k)), r = k - i, a = puntos[i], b = puntos[i + 1];
+        x = (a[0] + (b[0] - a[0]) * r) * e; y = (a[1] + (b[1] - a[1]) * r) * ey;
         const c = puntos[Math.max(0, i - 3)], d = puntos[Math.min(N, i + 4)];
-        g = Math.atan2(d[1] - c[1], d[0] - c[0]) * 180 / Math.PI;
+        g = Math.atan2((d[1] - c[1]) * ey, (d[0] - c[0]) * e) * 180 / Math.PI;
       }
       canoas.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${g.toFixed(1)}deg)`;
       lista.forEach(p => {
