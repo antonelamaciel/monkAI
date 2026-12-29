@@ -537,7 +537,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .portada__acciones{gap:4px 24px;margin-top:20px}
   .portada__acciones .boton{width:100%;max-width:440px}
   .portada__acciones .enlace{padding:12px 0}
-  .portada__nota{margin-top:10px;font-size:.98rem;--fin:var(--tinta);color:var(--tinta)}
+  .portada__nota{display:none}
   .costanera{height:30px}
   .escena{right:-7vw;bottom:8px}
   .sol{width:calc(var(--w)*.6);right:13%;bottom:calc(var(--agua) + var(--w)*.05)}
