@@ -23,6 +23,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.5 
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:"Monkai Titulos",Outfit,Arial,sans-serif;font-weight:760;letter-spacing:-.04em;line-height:.96;text-wrap:balance}
 button,input{font:inherit;color:inherit}
@@ -121,6 +122,139 @@ button,input{font:inherit;color:inherit}
 @keyframes tierra{from{color:#21160f}}
 @keyframes despierta{from{filter:brightness(.42) saturate(.8)}to{filter:none}}
 @keyframes levanta{0%{transform:none}28%,36%{transform:translateY(-26%)}62%,68%{transform:translateY(-62%)}100%{transform:translateY(-93%)}}
+
+/* Servicios */
+.servicios{position:relative;padding:clamp(70px,9vw,140px) 0 0}
+.servicios__titulo{padding-inline:var(--margen);font-size:clamp(2.75rem,8.1vw,8.4rem);line-height:.92;letter-spacing:-.05em;max-width:9.6em}
+.servicio{padding:clamp(56px,8vw,120px) var(--margen)}
+.servicio h3{font-size:clamp(2.1rem,3.9vw,3.7rem);max-width:9em}
+.servicio__texto>p{margin-top:16px;font-size:clamp(1.0625rem,1.35vw,1.25rem);max-width:24em}
+.servicio__texto ul{margin:22px 0 30px;display:grid;gap:10px;font-weight:500}
+.servicio__texto li{display:flex;gap:.75em;align-items:baseline}
+.servicio__texto li::before{content:"";flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--naranja)}
+.boton--linea{background:none;box-shadow:inset 0 0 0 2.5px var(--tinta)}
+.boton--linea:hover{background:var(--naranja);box-shadow:inset 0 0 0 2.5px var(--tinta),0 5px 0 var(--tinta)}
+@media (min-width:901px){.servicio--web{display:grid;grid-template-columns:minmax(300px,.62fr) 1fr;gap:clamp(40px,6vw,100px);align-items:center}}
+
+/* La ventana: el mismo marco del local, en toda la página */
+.ventana{border:3px solid var(--tinta);border-radius:16px;background:var(--papel);overflow:hidden}
+.ventana__barra{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:3px solid var(--tinta);font-weight:600;font-size:.9rem;white-space:nowrap}
+.ventana__barra i{width:13px;height:13px;border-radius:50%;background:var(--naranja);border:2px solid var(--tinta);flex:none}
+.ventana__barra span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+
+/* Web que se estira */
+.estira{--px:720;min-width:0}
+.estira__mesa{position:relative;height:calc(500px*var(--escala,1));transition:height .3s}
+.estira .ventana{position:absolute;left:50%;top:0;width:calc(var(--px)*1px);height:500px;transform:translateX(-50%) scale(var(--escala,1));transform-origin:50% 0;border-radius:calc(16px + (720 - var(--px))*.045px);box-shadow:12px 12px 0 var(--arena)}
+.sitio{container-type:inline-size;height:calc(100% - 38px);overflow:hidden;background:#fff6e2}
+.sitio__cuerpo{display:grid;gap:14px;padding:16px;grid-template-columns:1fr}
+.sitio__cabeza{display:flex;justify-content:space-between;gap:20px;font-weight:550;font-size:.95rem}
+.sitio__cabeza b{font:760 1.15rem/1 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.03em}
+.sitio__cabeza span{display:none}.sitio__cabeza em{font-style:normal}
+.sitio__nombre{font:780 2.15rem/.95 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere}
+.sitio__foto{height:104px;border:3px solid var(--tinta);border-radius:10px;background:var(--tinta) url(../img/vidriera.webp) center/cover}
+.sitio__wa{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:42px;border-radius:99px;background:var(--naranja);font-weight:650;padding:0 1.2em}
+.sitio__wa svg{width:1.2em;height:1.2em;fill:currentColor}
+.sitio__servicios{display:grid;gap:7px}
+.sitio__servicios li{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:9px;background:var(--arena);font-weight:550;font-size:.95rem}
+.sitio__servicios li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--brasa)}
+.sitio__mapa{height:96px;border:3px solid var(--tinta);border-radius:10px;overflow:hidden}
+.sitio__mapa svg{width:100%;height:100%}
+@container (min-width:420px){
+  .sitio__cuerpo{grid-template-columns:1.15fr 1fr;grid-template-areas:"cab cab" "nom foto" "wa foto" "ser map";gap:18px 22px;padding:22px}
+  .sitio__cabeza{grid-area:cab}.sitio__cabeza span{display:flex;gap:18px}
+  .sitio__nombre{grid-area:nom;font-size:clamp(2.3rem,9cqw,4.1rem);align-self:end}
+  .sitio__foto{grid-area:foto;height:auto;min-height:200px}
+  .sitio__wa{grid-area:wa;justify-self:start;align-self:start}
+  .sitio__servicios{grid-area:ser}.sitio__mapa{grid-area:map;height:auto}
+}
+.estira__control{display:flex;align-items:center;gap:16px;max-width:460px;margin:34px auto 0;font-weight:600}
+.estira__control[hidden]{display:none}
+.deslizador{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:linear-gradient(var(--tinta),var(--tinta)) center/100% 3px no-repeat;cursor:grab;touch-action:pan-y}
+.deslizador:active{cursor:grabbing}
+.deslizador::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;border-radius:50%;border:3px solid var(--tinta);background:var(--naranja) url(../img/sol.svg) center/112%}
+.deslizador::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:3px solid var(--tinta);background:var(--naranja)}
+@media (max-width:900px){.estira{margin-top:38px}}
+
+/* Mostrador: catálogo o tienda */
+.servicio--tienda{--toldo:clamp(84px,11vw,150px);position:relative;margin-top:clamp(20px,4vw,60px);padding-top:calc(var(--toldo) + clamp(44px,6vw,90px));background:var(--arena)}
+.servicio--tienda::before{content:"";position:absolute;left:0;right:0;top:-3px;height:var(--toldo);background:url(../img/toldo.svg) 50% 0/auto 100% repeat-x;border-top:5px solid var(--tinta)}
+.servicio--tienda .boton--linea:hover{background:var(--papel)}
+.mostrador{position:relative;min-width:0}
+.rubros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.rubros[hidden]{display:none}
+.rubros button{min-height:44px;padding:0 1.15em;border:2.5px solid var(--tinta);border-radius:99px;background:none;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.rubros button:hover{background:var(--papel)}
+.rubros button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.rubros .cargar{margin-left:auto;border-style:dashed}
+.estante{--fila:calc(clamp(80px,9.4vw,140px) + 74px);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--fila);min-height:calc(2*var(--fila));background:linear-gradient(#0000 calc(100% - 45px),var(--tinta) 0 calc(100% - 41px),#c9691c 0 calc(100% - 30px),var(--tinta) 0 calc(100% - 26px),#0000 0) 0 0/100% var(--fila) repeat-y}
+.producto{position:relative;display:grid;justify-items:center;align-content:end;padding:0 0 24px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.producto[hidden]{display:none}
+.producto svg{width:clamp(80px,9.4vw,140px);height:clamp(80px,9.4vw,140px);margin-bottom:21px;overflow:visible;stroke:var(--tinta);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none;transition:transform .35s var(--suave);transform-origin:50% 100%}
+.producto:hover svg{transform:translateY(-8px) rotate(-3deg)}
+.producto:active svg{transform:scale(1.06,.9)}
+.producto span{position:absolute;bottom:0;padding:3px 11px 4px;border:2.5px solid var(--tinta);border-radius:7px;background:var(--papel);font-weight:600;font-size:clamp(.84rem,1.1vw,1rem);line-height:1.25;white-space:nowrap}
+.producto:focus-visible{outline-offset:2px}
+.bolsa{display:flex;align-items:flex-end;gap:18px;margin-top:14px;font-weight:600;font-size:1.0625rem}
+.bolsa__dibujo{position:relative;flex:none;width:clamp(120px,13vw,184px)}
+.bolsa__cuenta{position:absolute;right:4%;top:8%;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border:3px solid var(--tinta);border-radius:99px;background:var(--papel);font:780 1.35rem/1 "Monkai Titulos",Outfit,sans-serif}
+.bolsa p{padding-bottom:14px;max-width:15em;line-height:1.3}
+.vuela{position:fixed;z-index:55;margin:0;pointer-events:none;stroke:var(--tinta);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none;overflow:visible}
+@media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:1fr minmax(300px,.5fr);gap:clamp(40px,6vw,100px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
+@media (max-width:900px){
+  .mostrador{margin-top:38px}
+  .estante{grid-template-columns:repeat(3,1fr)}
+  .servicio .boton{padding-inline:1.2em;gap:.5em;font-size:1.0625rem}
+  .rubros{gap:7px}.rubros button{padding:0 .95em}.rubros .cargar{margin-left:0}
+}
+
+/* Del cuaderno al sistema */
+@font-face{font-family:"Letra De Mano";src:url(../fuentes/mano.woff2) format("woff2");font-display:swap}
+.servicio--gestion{padding-bottom:clamp(50px,6vw,90px)}
+.ordena{min-width:0}
+.ordena__mando{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-bottom:20px;font-weight:600}
+.ordena__mando[hidden]{display:none}
+.llave{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0;border:0;background:none;font-weight:650;font-size:1.125rem;cursor:pointer}
+.llave i{position:relative;width:84px;height:46px;border:3px solid var(--tinta);border-radius:99px;background:var(--papel);transition:background .4s}
+.llave i::after{content:"";position:absolute;left:3px;top:3px;width:34px;height:34px;border-radius:50%;background:var(--tinta);transition:transform .5s var(--suave),background .4s}
+.llave[aria-checked=true] i{background:var(--tinta)}
+.llave[aria-checked=true] i::after{transform:translateX(38px);background:var(--naranja) url(../img/sol.svg) center/104%}
+.quien{display:flex;border:2.5px solid var(--tinta);border-radius:99px;overflow:hidden;margin-left:auto;transition:opacity .4s}
+.quien button{min-height:44px;padding:0 1.2em;border:0;background:none;font-weight:600;cursor:pointer}
+.quien button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.quien button:focus-visible{outline-offset:-6px;outline-color:var(--naranja)}
+.tablero{container-type:inline-size;overflow:visible;box-shadow:12px 12px 0 var(--arena)}
+.tablero .ventana__barra{border-radius:13px 13px 0 0}
+.tablero__hoja{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:24px 24px 30px;min-height:410px;align-content:start;background:var(--papel);border-radius:0 0 13px 13px}
+.tablero__hoja::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .7s;background:linear-gradient(90deg,#0000 58px,#e8320266 0 60px,#0000 0),repeating-linear-gradient(#0000 0 33px,#1a14101f 0 35px)}
+.columna{position:relative;transition:filter .4s}
+.columna h4{margin:0 0 14px;padding-bottom:10px;border-bottom:3px solid var(--tinta);font:740 1.45rem/1 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.03em;transition:opacity .5s .3s,transform .5s .3s var(--suave)}
+.columna ul{display:grid;gap:10px}
+.papel{position:relative;display:flex;align-items:center;gap:11px;min-height:56px;padding:9px 14px;border:2.5px solid var(--tinta);border-radius:10px;background:#fff6e2;font-weight:550;line-height:1.2;transition:transform .9s var(--suave),background .5s,border-radius .5s,box-shadow .5s,min-height .5s;transition-delay:calc(var(--n)*45ms)}
+.papel::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--naranja);transition:transform .4s;transition-delay:calc(.5s + var(--n)*45ms)}
+.desorden .tablero__hoja::before{opacity:1}
+.desorden h4{opacity:0;transform:translateY(-10px)}
+.desorden .papel{transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1px)) rotate(calc(var(--r)*1deg)) scale(1.06);background:var(--c,#fff);border-radius:2px;box-shadow:4px 5px 0 #1a141026;font:400 1.42rem/1.05 "Letra De Mano",cursive;min-height:78px}
+.desorden .papel::before{transform:scale(0);margin-left:-20px}
+.desorden .quien{opacity:0;pointer-events:none}
+.candado{position:absolute;inset:44px 0 0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;font-weight:600;opacity:0;visibility:hidden;transition:opacity .3s}
+.candado svg{width:46px;height:46px;fill:var(--naranja);stroke:var(--tinta);stroke-width:4;stroke-linejoin:round}
+.empleado .columna--ventas .papel{opacity:.12;filter:blur(5px)}
+.empleado .candado{opacity:1;visibility:visible}
+@container (max-width:560px){
+  .tablero__hoja{grid-template-columns:1fr;gap:22px;padding:18px 16px 24px}
+  .columna h4{margin-bottom:10px;padding-bottom:7px;font-size:1.3rem}
+  .columna ul{gap:7px}
+  .papel{min-height:44px;padding:6px 12px}
+  .desorden .papel{min-height:52px;font-size:1.3rem;width:62%;transform:translate(calc(var(--mx)*1cqw),calc(var(--my)*1px)) rotate(calc(var(--r)*1deg))}
+}
+.otra{padding:0 var(--margen) clamp(80px,10vw,150px);font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:740;font-size:clamp(1.7rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.otra a{text-decoration-color:var(--naranja);text-decoration-thickness:.09em;text-underline-offset:.16em}
+.otra a:hover{text-decoration-color:var(--tinta)}
+@media (min-width:901px){
+  .servicio--gestion{display:grid;grid-template-columns:minmax(300px,.5fr) 1fr;gap:clamp(40px,5vw,84px);align-items:center}
+}
+@media (max-width:900px){.ordena{margin-top:38px}.quien{margin-left:0}.quien button{padding:0 1em}}
 
 /* Contacto */
 .contacto{background:var(--naranja);padding:clamp(72px,11vw,150px) var(--margen);text-align:center}
