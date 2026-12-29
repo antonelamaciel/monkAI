@@ -339,6 +339,71 @@ button,input{font:inherit;color:inherit}
   .irupe{left:-48px;top:52px}
 }
 
+/* Antonela: el sol se pone en el río */
+.antonela{--rio:clamp(150px,26svh,260px);--arboles:clamp(40px,4.6vw,72px);--disco:min(43vw,66svh);position:relative;isolation:isolate;overflow:clip;min-height:min(108svh,1100px);padding:clamp(70px,8vw,130px) var(--margen) calc(var(--rio) + clamp(150px,13vw,210px));background:#000;color:var(--papel)}
+.antonela__texto{position:relative;z-index:4;max-width:min(47vw,680px)}
+.antonela__texto>img{width:clamp(190px,20vw,290px);margin-bottom:clamp(34px,5vw,72px)}
+.antonela h2{font-size:clamp(3.4rem,8vw,8.2rem);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
+.antonela p{margin-top:clamp(20px,2.4vw,34px);max-width:29em;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#f3e6cf}
+.antonela p+p{margin-top:18px;color:#fff;font-weight:600}
+.ocaso{position:absolute;inset:0;z-index:0;--papel-rio:#000}
+.ocaso .sol{width:var(--disco);right:14%;bottom:calc(var(--rio) - var(--disco)*.44)}
+.ocaso .rio{z-index:2;height:var(--rio);background:#000;border-color:#ffe6bd}
+.ocaso .rio__trazos{background:#ffe6bd}
+.ocaso .rio__reflejo{width:calc(var(--disco)*1.3);right:calc(14% - var(--disco)*.15)}
+.ocaso .orilla{bottom:calc(var(--rio) - 3px);background-position-x:62%}
+.costa{position:absolute;z-index:3;bottom:-8px;width:clamp(210px,25vw,400px)}
+.costa--izq{left:-3vw;width:clamp(180px,18.5vw,310px)}
+.costa--der{right:-4vw}
+.aves{position:absolute;z-index:1;right:46%;top:24%;width:clamp(90px,10vw,150px);fill:none;stroke:#ffe6bd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.nadador{position:absolute;z-index:3;left:0;bottom:calc(var(--rio)*.42);width:clamp(64px,6.6vw,104px);overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  .costa{transform-origin:40% 100%;animation:mece 7s ease-in-out infinite alternate}
+  .costa--der{animation-delay:-3s}
+  .palmeras{animation:despierta 1.1s .7s both,mece 6s ease-in-out infinite alternate}
+  .aves path{animation:aletea 1.1s ease-in-out infinite alternate}
+  .aves path+path{animation-delay:-.6s}
+  .nadador{animation:nada 46s linear infinite}
+  @supports (animation-timeline:view()){
+    .antonela{view-timeline:--ocaso}
+    .ocaso .sol{animation:pone linear both;animation-timeline:--ocaso;animation-range:entry 30% exit 40%}
+    .aves{animation:cruza linear both;animation-timeline:--ocaso}
+  }
+}
+@media not (prefers-reduced-motion:no-preference){.nadador{left:44%}}
+@keyframes mece{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}
+@keyframes aletea{to{transform:scaleY(.55)}}
+@keyframes cruza{from{transform:translate(38vw,60px)}to{transform:translate(-30vw,-60px)}}
+@keyframes pone{from{transform:translateY(-46%)}to{transform:translateY(34%)}}
+@keyframes nada{from{transform:translateX(106vw)}to{transform:translateX(-14vw)}}
+@media (max-width:900px){
+  .antonela{--rio:170px;--disco:74vw;min-height:0;padding-bottom:calc(var(--rio) + 74vw)}
+  .antonela__texto{max-width:none}
+  .antonela h2{font-size:21vw}
+  .antonela__texto>img{width:200px}
+  .ocaso .sol{right:13vw}
+  .costa{width:47vw}.costa--izq{left:-9vw}.costa--der{right:-10vw}
+  .aves{top:auto;bottom:calc(var(--rio) + 52vw);right:52%}
+}
+
+/* Preguntas: de noche, con bichitos de luz */
+.preguntas{position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--papel);padding:clamp(80px,10vw,160px) var(--margen) clamp(90px,12vw,190px)}
+.preguntas h2{font-size:clamp(3rem,7.2vw,7.4rem);line-height:.88;letter-spacing:-.05em}
+.preguntas dl{margin-top:clamp(40px,5vw,70px)}
+.preguntas dl>div{padding:clamp(22px,2.6vw,38px) 0;border-top:2px solid #4a3a2c}
+.preguntas dl>div:last-child{border-bottom:2px solid #4a3a2c}
+.preguntas dt{font:720 clamp(1.55rem,2.9vw,2.9rem)/1.02 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.preguntas dd{margin-top:12px;max-width:36em;font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.45;color:#f3e6cf}
+.bichitos{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bichitos i{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffb45c;box-shadow:0 0 18px 7px #fe780566;animation:vaga var(--t) ease-in-out infinite alternate,brilla var(--b) ease-in-out infinite}
+@keyframes vaga{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes brilla{0%,55%,100%{opacity:0}20%,35%{opacity:1}}
+@media (min-width:901px){
+  .preguntas{display:grid;grid-template-columns:.72fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
+  .preguntas h2{position:sticky;top:calc(var(--cabecera) + 60px)}
+  .preguntas dl{margin-top:8px}
+}
+
 /* Contacto */
 .contacto{background:var(--naranja);padding:clamp(72px,11vw,150px) var(--margen);text-align:center}
 .contacto h2{font-palette:--punto-tinta;font-size:clamp(2.7rem,7.4vw,7rem);max-width:12em;margin-inline:auto}

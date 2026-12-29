@@ -18,6 +18,11 @@
           papel: '#fffbf0', tinta: '#1a1410', acento: '#fe7805',
           sol: () => ({ x: sol.offsetLeft + sol.offsetWidth / 2, w: sol.offsetWidth * .62 })
         });
+        const noche = $('.ocaso .rio'), puesta = $('.ocaso .sol');
+        if (noche) alEntrar(noche, () => crearRio(noche, {
+          papel: '#000000', tinta: '#ffe6bd', acento: '#fe7805', densidad: .62,
+          sol: () => ({ x: puesta.offsetLeft + puesta.offsetWidth / 2, w: puesta.offsetWidth * .5 })
+        }), '60% 0px');
       }).catch(() => {});
     }, 1900));
   }
@@ -194,6 +199,31 @@
     };
     tareas.push(remar);
     pedir();
+  }
+
+  /* ---------- Menú del celular ---------- */
+  const menu = $('.menu');
+  if (menu) {
+    const boton = $('summary', menu);
+    menu.addEventListener('toggle', () => boton.setAttribute('aria-label', menu.open ? 'Cerrar menú' : 'Abrir menú'));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; boton.focus(); } });
+    document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  }
+
+  /* ---------- Bichitos de luz ---------- */
+  const noche = $('.preguntas');
+  if (noche && !quieto.matches) {
+    const nube = document.createElement('div');
+    nube.className = 'bichitos';
+    nube.setAttribute('aria-hidden', 'true');
+    const azar = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < (innerWidth < 900 ? 10 : 20); i++) {
+      const b = document.createElement('i');
+      b.style.cssText = `left:${azar(2, 96)}%;top:${azar(3, 94)}%;--dx:${azar(-130, 130)}px;--dy:${azar(-90, 90)}px;--t:${azar(6, 13)}s;--b:${azar(3.5, 8)}s;animation-delay:-${azar(0, 9)}s,-${azar(0, 8)}s`;
+      nube.append(b);
+    }
+    noche.prepend(nube);
   }
 
   /* ---------- El cartel: el nombre del negocio recorre la página ---------- */
