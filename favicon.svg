@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="222 63 380 380" role="img" aria-label="Monkai · M">
+  <defs>
+    <linearGradient id="izquierda" gradientUnits="userSpaceOnUse" x1="237" y1="304" x2="334" y2="236">
+      <stop offset="0%" stop-color="#FE7C04"/>
+      <stop offset="23%" stop-color="#FC7703"/>
+      <stop offset="62%" stop-color="#F86103"/>
+      <stop offset="100%" stop-color="#F04A03"/>
+    </linearGradient>
+    <linearGradient id="centro" gradientUnits="userSpaceOnUse" x1="330" y1="192" x2="491" y2="271">
+      <stop offset="0%" stop-color="#FE7805"/>
+      <stop offset="18%" stop-color="#FE7805"/>
+      <stop offset="62%" stop-color="#FC7004"/>
+      <stop offset="100%" stop-color="#FC6603"/>
+    </linearGradient>
+    <linearGradient id="pliegue" gradientUnits="userSpaceOnUse" x1="447" y1="222" x2="425" y2="282">
+      <stop offset="0%" stop-color="#C12C06"/>
+      <stop offset="32%" stop-color="#9B1A01"/>
+      <stop offset="66%" stop-color="#801201"/>
+      <stop offset="100%" stop-color="#701002"/>
+    </linearGradient>
+    <linearGradient id="derecha" gradientUnits="userSpaceOnUse" x1="460" y1="192" x2="540" y2="288">
+      <stop offset="0%" stop-color="#FB6303"/>
+      <stop offset="27%" stop-color="#F95604"/>
+      <stop offset="60%" stop-color="#EF4302"/>
+      <stop offset="85%" stop-color="#E93303"/>
+      <stop offset="100%" stop-color="#E83202"/>
+    </linearGradient>
+    <linearGradient id="punto" gradientUnits="userSpaceOnUse" x1="546" y1="164" x2="558" y2="204">
+      <stop offset="0%" stop-color="#FD7904"/>
+      <stop offset="100%" stop-color="#FB7103"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path fill="url(#izquierda)" d="M235.85 302.53 307.02 200.84 326 203 364 271 361.24 270.14C355.04 262.69 342.15 262.8 336.58 270.63L316.42 299.19C313.5 303.31 308.77 305.49 303.28 305.49H237.52C235.77 305.49 235.02 303.76 235.85 302.53Z"/>
+    <path fill="url(#pliegue)" d="M419.05 234.5C424.05 239.09 427.84 234.75 433.95 224.42L451 218 499 285 497.38 287.19C493.29 288.17 489.36 299.81 483.75 316.7L469 322 413 244Z"/>
+    <path fill="url(#derecha)" d="M433.95 224.42 448.45 201.56C456.68 188.73 469.14 182.2 483.99 182.2 497.81 182.2 507.46 187.66 515.41 199.06L588.73 302.51C589.78 304.01 589.07 305.73 587.12 305.73H521.04C514.38 305.73 509.28 302.95 505.55 297.63L497.38 287.19C488.25 274.46 466.15 243.14 454.81 232.91 448.17 226.91 441.65 224.27 433.95 224.42Z"/>
+    <path fill="url(#centro)" d="M307.02 200.84 311.13 194.97C318.16 184.43 328.98 179.23 342.69 179.23H355.68C370.94 179.23 383.75 185.99 393.45 199.34L419.05 234.5 473.91 310.97C476.69 314.5 479.46 316.37 483.75 316.7 478.48 334.25 466.94 343.9 448.79 343.9H435.74C421.84 343.9 410.22 337.96 402.6 327.29L361.24 270.14 322.36 214.28C317.87 207.86 313.44 203.69 307.02 200.84Z"/>
+    <circle fill="url(#punto)" cx="552" cy="183.9" r="21.79"/>
+  </g>
+</svg>
