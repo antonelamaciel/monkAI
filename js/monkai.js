@@ -175,51 +175,6 @@
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
 
-  /* ---------- Las canoas bajan el río a la par ---------- */
-  const pasos = $('.pasos');
-  if (pasos && !quieto.matches) {
-    const canoas = document.createElement('li');
-    canoas.className = 'canoas';
-    canoas.setAttribute('aria-hidden', 'true');
-    canoas.innerHTML = '<svg><use href="#canoa"/></svg><svg><use href="#canoa"/></svg>';
-    pasos.append(canoas);
-    pasos.classList.add('con-canoas');
-    const curso = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    curso.setAttribute('d', 'M1250-70C1250 150 1150 260 980 335S530 400 415 560S400 850 640 870S1190 890 1190 1130S880 1290 745 1410S620 1560 620 1720');
-    const largo = curso.getTotalLength(), N = 260, puntos = [];
-    for (let i = 0; i <= N; i++) { const p = curso.getPointAtLength(largo * i / N); puntos.push([p.x, p.y]); }
-    const celu = matchMedia('(max-width:1100px)'), lista = $$('.paso', pasos);
-    let donde = null, quieta = false;
-    const remar = () => {
-      const caja = pasos.getBoundingClientRect(), mitad = innerHeight * .56;
-      if (caja.bottom < -200 || caja.top > innerHeight + 200) return false;
-      const meta = Math.max(0, Math.min(1, (mitad - caja.top) / caja.height));
-      if (donde === null) donde = meta;
-      donde += (meta - donde) * .11;
-      quieta = Math.abs(meta - donde) < .0004;
-      let x, y, g;
-      if (celu.matches) {
-        y = donde * caja.height;
-        const f = 2 * Math.PI * y / 420;
-        x = 60 + 13 * Math.sin(f);
-        g = 90 - Math.atan(13 * 2 * Math.PI / 420 * Math.cos(f)) * 180 / Math.PI;
-      } else {
-        const e = caja.width / 1440, ey = caja.height / 1620, k = donde * N, i = Math.min(N - 1, Math.floor(k)), r = k - i, a = puntos[i], b = puntos[i + 1];
-        x = (a[0] + (b[0] - a[0]) * r) * e; y = (a[1] + (b[1] - a[1]) * r) * ey;
-        const c = puntos[Math.max(0, i - 3)], d = puntos[Math.min(N, i + 4)];
-        g = Math.atan2((d[1] - c[1]) * ey, (d[0] - c[0]) * e) * 180 / Math.PI;
-      }
-      canoas.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${g.toFixed(1)}deg)`;
-      lista.forEach(p => {
-        const h = p.firstElementChild, yy = celu.matches ? p.offsetTop + h.offsetTop : (parseFloat(p.style.getPropertyValue('--iy')) / 100) * caja.height;
-        p.classList.toggle('florecido', y > yy - 30);
-      });
-      return !quieta;
-    };
-    tareas.push(remar);
-    pedir();
-  }
-
   /* ---------- La portada tiene profundidad: responde al mouse ---------- */
   const portada = $('.portada');
   if (portada && !quieto.matches && matchMedia('(hover:hover) and (min-width:901px)').matches) {

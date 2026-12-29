@@ -336,55 +336,34 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .obra__texto{padding-bottom:20px}
 }
 
-/* Cómo trabaja: el río de la tarde, dos canoas a la par */
-.proceso{position:relative;overflow:clip;background:#ffcf85;padding:clamp(70px,7vw,110px) var(--margen) 60px}
-.proceso__titulo{position:relative;z-index:2}
-.proceso h2{font-size:clamp(3rem,6.7vw,8rem);line-height:.9;letter-spacing:-.05em;max-width:6.4em}
-.proceso__titulo p{margin-top:clamp(16px,1.8vw,28px);font-size:clamp(1.1rem,1.45vw,1.35rem);max-width:19em}
-.pasos{position:relative}
-.orilla-sur{display:none}
-.paso{position:relative}
-.paso h3{font-size:clamp(1.65rem,2.35vw,2.3rem);line-height:1}
-.paso p{margin-top:9px;font-size:1.0625rem;line-height:1.42}
-.irupe{position:absolute;display:grid;place-items:center;width:var(--irupe);height:var(--irupe);margin:calc(var(--irupe)/-2) 0 0 calc(var(--irupe)/-2);font:780 calc(var(--irupe)*.24)/1 "Monkai Titulos",Outfit,sans-serif}
-.irupe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.irupe b{position:relative}
-.irupe .flor{inset:auto -14% -10% auto;width:52%;height:52%;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
-.con-canoas .paso:not(.florecido) .flor{transform:scale(0) rotate(-120deg)}
-.canoas{position:absolute;left:0;top:0;width:0;height:0;z-index:3;display:none;will-change:transform}
-.con-canoas .canoas{display:block}
-.canoas svg{position:absolute;max-width:none;width:calc(var(--irupe)*.98);height:calc(var(--irupe)*.98*.3);left:calc(var(--irupe)*-.49);overflow:visible}
-.canoas svg:nth-child(1){top:calc(var(--irupe)*-.36);--c:var(--naranja)}
-.canoas svg:nth-child(2){top:calc(var(--irupe)*.06);left:calc(var(--irupe)*-.60);--c:var(--papel)}
-@media (min-width:1101px){
-  .proceso{padding-inline:0;padding-bottom:0}
-  .proceso__titulo{position:absolute;left:var(--margen);top:clamp(80px,7vw,110px)}
-  .pasos{--irupe:9.6cqw;container-type:inline-size;aspect-ratio:1440/1300;margin-top:calc(-1*clamp(70px,7vw,110px));background:url(../img/rio-tarde.svg) 0 0/100% 100% no-repeat}
-  .paso{position:absolute;left:calc(var(--tx)*1cqw);top:calc(var(--ty)*1.125cqw);width:min(23.5cqw,360px)}
-  .paso,.canoas{--irupe:9.6cqw}
-  .irupe{left:calc((var(--ix) - var(--tx))*1cqw);top:calc((var(--iy) - var(--ty))*1.125cqw)}
-}
-@media (min-width:1101px){
-  .orilla-sur{display:block;position:absolute;left:0;bottom:0;width:39%;aspect-ratio:560/520}
-  .orilla-sur img{position:absolute;left:9%;bottom:7%;width:52%}
-  .orilla-sur svg{position:absolute;left:46%;bottom:7.5%;width:38%;height:26%;overflow:visible}
-}
-@media (max-width:1100px){
-  .pasos{--irupe:84px;margin-top:28px;padding:14px 0 0 108px;margin-left:calc(-1*var(--margen) + 4px)}
-  .pasos::before{content:"";position:absolute;left:0;top:-420px;bottom:-60px;width:120px;background:url(../img/rio-celu.svg) 0 0/120px 420px repeat-y}
-  .proceso__titulo{padding-left:calc(126px - var(--margen))}
-  .proceso h2{font-size:clamp(2.7rem,12.6vw,5.4rem)}
-  .canoas svg{width:58px;height:17px;left:-29px}
-  .canoas svg:nth-child(1){top:-35px}
-  .canoas svg:nth-child(2){top:18px;left:-36px}
-  .paso{min-height:126px;padding:10px 0 16px 22px}
-  .irupe{left:-48px;top:52px}
-}
-
+/* Cómo trabaja: pasos en tarjetas sobre el atardecer */
+.proceso{position:relative;overflow:clip;background:#ffcf85;padding:clamp(54px,5.2vw,84px) var(--margen)}
+.proceso__titulo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px}
+.proceso h2{font-size:clamp(2.4rem,4.5vw,4.2rem);line-height:.95;letter-spacing:-.045em;max-width:9em}
+.proceso__titulo p{margin:0;max-width:24em;font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.45;color:var(--tinta-2)}
+.proceso__pasos{list-style:none;margin:clamp(26px,3vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.2vw,18px)}
+.proceso__paso{position:relative;background:var(--papel);border:3px solid var(--tinta);border-radius:16px;padding:clamp(14px,1.5vw,20px);display:flex;flex-direction:column;gap:12px}
+.proceso__paso:nth-child(even){transform:translateY(10px)}
+.proceso__num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--naranja);border:2.5px solid var(--tinta);font:760 1.05rem/1 "Monkai Titulos",Outfit,sans-serif}
+.proceso__paso h3{font-size:clamp(1.1rem,1.5vw,1.36rem);line-height:1.08;letter-spacing:-.02em}
+.proceso__paso p{margin-top:6px;font-size:clamp(.92rem,1.05vw,1rem);line-height:1.4;color:var(--tinta-2)}
 @media (prefers-reduced-motion:no-preference){
-  .canoas svg{animation:mece-canoa 5.5s ease-in-out infinite alternate}
-  .canoas svg:nth-child(2){animation-delay:-2.7s}
-  @keyframes mece-canoa{from{transform:translateY(-2px) rotate(-1.2deg)}to{transform:translateY(2px) rotate(1.2deg)}}
+  @supports (animation-timeline:view()){
+    .proceso__paso{animation:paso-entra linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+    .proceso__paso:nth-child(2){animation-range:entry 8% cover 34%}
+    .proceso__paso:nth-child(3){animation-range:entry 11% cover 38%}
+    .proceso__paso:nth-child(4){animation-range:entry 14% cover 42%}
+    .proceso__paso:nth-child(5){animation-range:entry 17% cover 46%}
+  }
+}
+@keyframes paso-entra{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@media (max-width:900px){
+  .proceso__pasos{grid-template-columns:1fr;gap:10px}
+  .proceso__paso{flex-direction:row;align-items:flex-start;gap:12px;padding:14px 16px}
+  .proceso__paso:nth-child(even){transform:none}
+  .proceso__num{flex:none;width:34px;height:34px;font-size:.98rem}
+  .proceso__paso h3{font-size:1.14rem}
+  .proceso__paso p{margin-top:4px;font-size:.96rem}
 }
 
 /* Sección personal: el sol se pone en el río */
