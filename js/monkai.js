@@ -33,6 +33,77 @@
     o.observe(e);
   };
 
+  /* ---------- Precios: fijos en dólares, a la vista en pesos con la cotización del día ---------- */
+  const precios = async () => {
+    const DIA = 864e5, numero = v => typeof v === 'number' && isFinite(v) && v > 0;
+    const pedir = async (url, opciones) => {
+      const corte = new AbortController(), t = setTimeout(() => corte.abort(), 3000);
+      try {
+        const r = await fetch(url, { ...opciones, signal: corte.signal });
+        if (!r.ok) throw new Error(r.status);
+        return await r.json();
+      } finally { clearTimeout(t); }
+    };
+    const datos = await pedir('datos/precios.json', { cache: 'no-cache' });
+    const servicios = (Array.isArray(datos.servicios) ? datos.servicios : [])
+      .filter(s => s && numero(s.desde_usd))
+      .map(s => [s, $$('[data-servicio]').find(e => e.dataset.servicio === s.id)])
+      .filter(([, e]) => e);
+    if (!servicios.length) return;
+
+    const tipo = String(datos.dolar || 'oficial'), paso = numero(datos.redondeo) ? datos.redondeo : 1, base = datos.respaldo || {};
+    const diaEnArgentina = ms => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+    /* sirve si es un número, no se aleja del respaldo a más del doble o menos de la mitad, y no es vieja */
+    const sirve = c => numero(c.venta) && (!numero(base.venta) || (c.venta < base.venta * 2 && c.venta > base.venta / 2)) && Math.abs(Date.now() - Date.parse(c.fecha)) < 10 * DIA;
+
+    const pesos = (usd, venta) => '$\u00a0' + Math.max(paso, Math.round(usd * venta / paso) * paso).toLocaleString('es-AR', { maximumFractionDigits: 0 });
+    const nota = $('.referencia');
+    const mostrar = (venta, dia) => {
+      const ancla = document.elementFromPoint(innerWidth / 2, innerHeight / 2), antes = ancla && ancla.getBoundingClientRect().top;
+      servicios.forEach(([s, e]) => {
+        let c = $('.etiqueta', e);
+        if (!c) {
+          c = document.createElement('div');
+          c.className = 'etiqueta';
+          c.innerHTML = '<p class="etiqueta__precio">Desde <b></b></p>';
+          if (s.plazo) c.append(Object.assign(document.createElement('small'), { textContent: `Plazo: ${s.plazo}` }));
+          if (numero(s.mensual_usd)) c.append(Object.assign(document.createElement('small'), { className: 'etiqueta__mensual' }));
+          $('.servicio__texto .boton', e).before(c);
+        }
+        $('b', c).textContent = pesos(s.desde_usd, venta);
+        const mes = $('.etiqueta__mensual', c);
+        if (mes) mes.textContent = `Mantenimiento opcional: ${pesos(s.mensual_usd, venta)}\u00a0por\u00a0mes`;
+      });
+      const cual = { bolsa: 'MEP', contadoconliqui: 'contado con liquidación' }[tipo] || tipo;
+      nota.textContent = `Valores de referencia al dólar ${cual} del ${dia.split('-').reverse().join('/')}. El precio final se confirma en el presupuesto.`;
+      nota.hidden = false;
+      /* Safari no sostiene la lectura cuando algo crece más arriba */
+      if (ancla && !CSS.supports('overflow-anchor', 'auto')) scrollBy({ top: ancla.getBoundingClientRect().top - antes, behavior: 'instant' });
+    };
+
+    /* el respaldo ocupa el lugar desde el principio; la cotización del día lo reemplaza */
+    if (numero(base.venta) && /^\d{4}-\d\d-\d\d$/.test(base.fecha)) mostrar(base.venta, base.fecha);
+
+    const CLAVE = 'monkai-dolar';
+    let c = null;
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE)), pasado = Date.now() - g.visto;
+      if (g.tipo === tipo && pasado >= 0 && pasado < 18e5 && diaEnArgentina(g.visto) === diaEnArgentina(Date.now()) && sirve(g)) c = g;
+    } catch (e) { /* sin memoria se pide de nuevo */ }
+    if (!c) {
+      const fuentes = [
+        async () => { const r = await pedir(`https://dolarapi.com/v1/dolares/${encodeURIComponent(tipo)}`); return { venta: r.venta, fecha: r.fechaActualizacion }; },
+        async () => { const r = await pedir('https://api.bluelytics.com.ar/v2/latest'); return { venta: r[tipo].value_sell, fecha: r.last_update }; }
+      ];
+      for (const f of fuentes) {
+        try { const r = await f(); if (sirve(r)) { c = r; break; } } catch (e) { /* sigue la próxima */ }
+      }
+      if (c) try { localStorage.setItem(CLAVE, JSON.stringify({ ...c, tipo, visto: Date.now() })); } catch (e) { /* modo privado */ }
+    }
+    if (c) mostrar(c.venta, diaEnArgentina(Date.parse(c.fecha)));
+  };
+  precios().catch(() => {});
+
   /* ---------- La web que se estira de celular a computadora ---------- */
   const estira = $('.estira');
   if (estira) {

@@ -167,6 +167,14 @@ html:not(.js) .pista{visibility:hidden}
 .servicio__texto ul{margin:22px 0 30px;display:grid;gap:10px;font-weight:500}
 .servicio__texto li{display:flex;gap:.75em;align-items:baseline}
 .servicio__texto li::before{content:"";flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--naranja)}
+/* Precio: la etiqueta que cuelga de cada servicio */
+.etiqueta{position:relative;display:grid;justify-items:start;gap:4px;width:fit-content;margin:0 0 28px;padding:13px 24px 14px 54px;border:3px solid var(--tinta);border-radius:12px;background:var(--papel);line-height:1.25}
+.etiqueta::before{content:"";position:absolute;left:20px;top:22px;width:17px;height:17px;border:3px solid var(--tinta);border-radius:50%;background:var(--naranja)}
+.etiqueta__precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;font-weight:600;font-size:1.0625rem}
+.etiqueta__precio b{font:760 clamp(2rem,2.5vw,2.5rem)/1.05 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.etiqueta small{font-size:1rem;font-weight:500}
+.referencia{margin:14px var(--margen) clamp(56px,6vw,90px);font-size:.95rem;line-height:1.45;color:var(--tinta-2)}
+.referencia[hidden]{display:none}
 .boton--linea{background:none;box-shadow:inset 0 0 0 2.5px var(--tinta)}
 .boton--linea:hover{background:var(--naranja);box-shadow:inset 0 0 0 2.5px var(--tinta),0 5px 0 var(--tinta)}
 @media (min-width:901px){.servicio--web{display:grid;grid-template-columns:minmax(300px,.46fr) 1fr;gap:clamp(32px,3.6vw,60px);align-items:center}}
