@@ -445,7 +445,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 .contacto{--arboles:clamp(46px,5.4vw,84px);position:relative;isolation:isolate;overflow:clip;background:#000;text-align:center;view-timeline:--alba}
 .contacto__banda{position:absolute;inset:0;background:var(--c)}
 .contacto__sol{position:relative;display:grid;align-content:center;min-height:min(100svh,980px);padding:clamp(90px,10vw,150px) var(--margen) clamp(120px,14vw,200px);background:var(--naranja)}
-.contacto h2 span{display:inline-block;max-width:100%}
+.contacto h2 span{display:block}
 .contacto h2{font-family:"Monkai Titulos Papel","Monkai Titulos",Outfit,sans-serif;font-size:clamp(3.3rem,10.4vw,10.6rem);line-height:.86;letter-spacing:-.055em;max-width:8.4em;margin-inline:auto;overflow-wrap:anywhere}
 .contacto__sol>p{margin:clamp(20px,2.6vw,36px) 0 clamp(24px,2.6vw,36px);font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:500}
 .boton--negro{justify-self:center;background:var(--negro);color:#fff;font-size:clamp(1.15rem,1.6vw,1.45rem);min-height:clamp(62px,5.4vw,78px);padding-inline:1.7em}
