@@ -201,6 +201,16 @@
     pedir();
   }
 
+  /* ---------- El botón flotante se corre cuando ya hay uno grande a la vista ---------- */
+  const flotante = $('.flotante'), grandes = $$('.portada .boton, .contacto .boton'), vistos = new Set();
+  if (flotante && grandes.length) {
+    const o = new IntersectionObserver(es => {
+      es.forEach(e => vistos[e.isIntersecting ? 'add' : 'delete'](e.target));
+      flotante.classList.toggle('flotante--lejos', vistos.size > 0);
+    }, { rootMargin: '-60px 0px 0px' });
+    grandes.forEach(b => o.observe(b));
+  }
+
   /* ---------- Menú del celular ---------- */
   const menu = $('.menu');
   if (menu) {
