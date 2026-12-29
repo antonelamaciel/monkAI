@@ -201,6 +201,31 @@
     pedir();
   }
 
+  /* ---------- La portada tiene profundidad: responde al mouse ---------- */
+  const portada = $('.portada');
+  if (portada && !quieto.matches && matchMedia('(hover:hover) and (min-width:901px)').matches) {
+    let mx = 0, my = 0, ax = 0, ay = 0;
+    addEventListener('pointermove', e => {
+      if (scrollY > innerHeight) return;
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; pedir();
+    }, { passive: true });
+    tareas.push(() => {
+      if (Math.abs(mx - ax) + Math.abs(my - ay) < .002) return false;
+      ax += (mx - ax) * .07; ay += (my - ay) * .07;
+      portada.style.setProperty('--mx', ax.toFixed(4)); portada.style.setProperty('--my', ay.toFixed(4));
+      return true;
+    });
+  }
+
+  /* ---------- El carpincho se zambulle si lo tocan ---------- */
+  const nadador = $('.nadador');
+  if (nadador) nadador.addEventListener('pointerdown', () => {
+    nadador.animate([
+      { translate: '0 0', opacity: 1 }, { translate: '0 -12px', opacity: 1, offset: .08 }, { translate: '0 26px', opacity: 0, offset: .2 },
+      { translate: '-130px 26px', opacity: 0, offset: .8 }, { translate: '-130px -6px', opacity: 1, offset: .9 }, { translate: '-130px 0', opacity: 1 }
+    ], { duration: 3200, easing: 'ease-in-out', fill: 'forwards', composite: 'replace' });
+  });
+
   /* ---------- El botón flotante se corre cuando ya hay uno grande a la vista ---------- */
   const flotante = $('.flotante'), grandes = $$('.portada .boton, .contacto .boton'), vistos = new Set();
   if (flotante && grandes.length) {
