@@ -1,8 +1,5 @@
 (() => {
   'use strict';
-  /* Cuando exista la propiedad de Google Analytics 4, pegar acá el ID (por ejemplo 'G-XXXXXXXXXX').
-     Mientras esté vacío no se carga Analytics y no se instala ninguna cookie. */
-  const GA_ID = '';
   const CLAVE = 'monkai_cookies';
   let aviso = null;
 
@@ -15,6 +12,10 @@
   const guardar = analitica => {
     try { localStorage.setItem(CLAVE, JSON.stringify({ analitica, fecha: new Date().toISOString() })); } catch (e) {}
   };
+  const actualizarConsentimiento = analitica => {
+    const gtag = window.gtag || function () { (window.dataLayer = window.dataLayer || []).push(arguments); };
+    gtag('consent', 'update', { analytics_storage: analitica ? 'granted' : 'denied' });
+  };
   const borrarCookiesGA = () => {
     document.cookie.split(';').forEach(c => {
       const nombre = c.split('=')[0].trim();
@@ -24,18 +25,6 @@
         document.cookie = nombre + '=; Max-Age=0; path=/; domain=.' + location.hostname;
       }
     });
-  };
-  const cargarGA = () => {
-    if (!/^G-[A-Z0-9]+$/i.test(GA_ID) || window.__monkaiGA) return;
-    window.__monkaiGA = true;
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
-    document.head.append(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
   };
   const crearAviso = () => {
     if (aviso) return aviso;
@@ -58,14 +47,15 @@
       const decision = b.dataset.cookies === 'aceptar';
       guardar(decision);
       aviso.hidden = true;
-      if (decision) cargarGA(); else { borrarCookiesGA(); }
+      actualizarConsentimiento(decision);
+      if (!decision) borrarCookiesGA();
     });
     return aviso;
   };
 
   const actual = leer();
   if (actual) {
-    if (actual.analitica) cargarGA();
+    actualizarConsentimiento(actual.analitica);
   } else {
     crearAviso().hidden = false;
   }
