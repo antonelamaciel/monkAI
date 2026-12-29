@@ -1,0 +1,21 @@
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fffbf0;color:#1a1410;font:400 1.0625rem/1.65 Outfit,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#a84a00}
+header.legal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(18px,5vw,48px);background:#000;color:#fffbf0}
+header.legal a{color:#fffbf0;text-decoration:none;font-weight:700;letter-spacing:.06em}
+main.legal{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,5vw,32px) 64px}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0 0 .5em}
+h2{font-size:1.25rem;margin:1.8em 0 .4em}
+p,li{margin:.5em 0}
+ul,ol{padding-left:1.3em}
+.fecha{color:#5c4a3a;font-size:.95rem;margin-bottom:2em}
+.volver{display:inline-block;margin-top:2.5em;font-weight:600}
+footer.legal{background:#000;color:#f3e6cf;padding:28px clamp(18px,5vw,48px);font-size:.95rem}
+footer.legal nav{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:760px;margin:0 auto}
+footer.legal a,footer.legal button{color:#f3e6cf;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.pie-cookies{display:inline-block}
+/* Errores */
+.error{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.error__codigo{font-size:clamp(4rem,14vw,7rem);line-height:1;font-weight:800;color:#fe7805;margin:0}
+.error .boton{display:inline-block;margin-top:1.5em;padding:.8em 1.4em;border-radius:999px;background:#000;color:#fffbf0;text-decoration:none;font-weight:600}
