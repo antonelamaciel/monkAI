@@ -33,7 +33,7 @@
     o.observe(e);
   };
 
-  /* ---------- Precios: fijos en dólares, a la vista en pesos con la cotización del día ---------- */
+  /* ---------- Precios de referencia, a la vista en pesos ---------- */
   const precios = async () => {
     const DIA = 864e5, numero = v => typeof v === 'number' && isFinite(v) && v > 0;
     const pedir = async (url, opciones) => {
@@ -74,33 +74,22 @@
         const mes = $('.etiqueta__mensual', c);
         if (mes) mes.textContent = `Mantenimiento opcional: ${pesos(s.mensual_usd, venta)}\u00a0por\u00a0mes`;
       });
-      const cual = { bolsa: 'MEP', contadoconliqui: 'contado con liquidación' }[tipo] || tipo;
-      nota.textContent = `Valores de referencia al dólar ${cual} del ${dia.split('-').reverse().join('/')}. El precio final se confirma en el presupuesto.`;
+      nota.textContent = 'Precios de referencia en pesos. El precio final se confirma en el presupuesto.';
       nota.hidden = false;
       /* Safari no sostiene la lectura cuando algo crece más arriba */
       if (ancla && !CSS.supports('overflow-anchor', 'auto')) scrollBy({ top: ancla.getBoundingClientRect().top - antes, behavior: 'instant' });
     };
 
-    /* el respaldo ocupa el lugar desde el principio; la cotización del día lo reemplaza */
+    /* el respaldo ocupa el lugar desde el principio; la actualización del día lo reemplaza */
     if (numero(base.venta) && /^\d{4}-\d\d-\d\d$/.test(base.fecha)) mostrar(base.venta, base.fecha);
 
-    const CLAVE = 'monkai-dolar';
-    let c = null;
-    try {
-      const g = JSON.parse(localStorage.getItem(CLAVE)), pasado = Date.now() - g.visto;
-      if (g.tipo === tipo && pasado >= 0 && pasado < 18e5 && diaEnArgentina(g.visto) === diaEnArgentina(Date.now()) && sirve(g)) c = g;
-    } catch (e) { /* sin memoria se pide de nuevo */ }
-    if (!c) {
-      const fuentes = [
-        async () => { const r = await pedir(`https://dolarapi.com/v1/dolares/${encodeURIComponent(tipo)}`); return { venta: r.venta, fecha: r.fechaActualizacion }; },
-        async () => { const r = await pedir('https://api.bluelytics.com.ar/v2/latest'); return { venta: r[tipo].value_sell, fecha: r.last_update }; }
-      ];
-      for (const f of fuentes) {
-        try { const r = await f(); if (sirve(r)) { c = r; break; } } catch (e) { /* sigue la próxima */ }
-      }
-      if (c) try { localStorage.setItem(CLAVE, JSON.stringify({ ...c, tipo, visto: Date.now() })); } catch (e) { /* modo privado */ }
+    const fuentes = [
+      async () => { const r = await pedir(`https://dolarapi.com/v1/dolares/${encodeURIComponent(tipo)}`); return { venta: r.venta, fecha: r.fechaActualizacion }; },
+      async () => { const r = await pedir('https://api.bluelytics.com.ar/v2/latest'); return { venta: r[tipo].value_sell, fecha: r.last_update }; }
+    ];
+    for (const f of fuentes) {
+      try { const r = await f(); if (sirve(r)) { mostrar(r.venta, diaEnArgentina(Date.parse(r.fecha))); break; } } catch (e) { /* sigue la próxima */ }
     }
-    if (c) mostrar(c.venta, diaEnArgentina(Date.parse(c.fecha)));
   };
   precios().catch(() => {});
 
