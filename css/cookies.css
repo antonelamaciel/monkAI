@@ -4,5 +4,5 @@
 .cookies a{color:#ffb866;text-decoration:underline}
 .cookies__botones{display:flex;flex-wrap:wrap;gap:10px}
 .cookies button{cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fffbf0;background:transparent;color:#fffbf0;font:600 .95rem/1 Outfit,system-ui,sans-serif}
-.cookies button[data-cookies="aceptar"]{background:#fe7805;border-color:#fe7805;color:#15110d}
+.cookies button{background:#fe7805;border-color:#fe7805;color:#15110d}
 .cookies button:focus-visible{outline:3px solid #ffb866;outline-offset:2px}
