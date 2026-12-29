@@ -228,13 +228,13 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Catálogo o tienda */
-.servicio--tienda{margin-top:clamp(20px,4vw,60px);background:var(--arena)}
-.servicio--tienda .boton--linea{margin-top:30px}
+.servicio--tienda{margin-top:clamp(20px,4vw,60px);background:var(--arena);overflow-x:clip}
 .servicio--tienda .boton--linea:hover{background:var(--papel)}
-.tienda{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
-@media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:1fr minmax(300px,.42fr);gap:clamp(32px,3.6vw,60px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
+/* el dibujo trae aire transparente alrededor: se agranda para que llene su columna */
+.tienda{display:block;width:124%;max-width:1060px;height:auto;margin:-6% -12%;justify-self:center;pointer-events:none}
+@media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:1fr minmax(300px,.46fr);gap:clamp(32px,3.6vw,60px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
 @media (max-width:900px){
-  .tienda{margin-top:26px}
+  .tienda{width:136%;margin:14px -18% -8%}
   .servicio .boton{padding-inline:1.2em;gap:.5em;font-size:1.0625rem}
 }
 @media (prefers-reduced-motion:no-preference){
