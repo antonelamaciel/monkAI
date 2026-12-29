@@ -109,8 +109,10 @@ button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:no-preference){
   .noche{animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both}
   .sol{animation:sale 1.9s .2s cubic-bezier(.16,.8,.28,1) both}
-  .lugar,.portada h1 span,.portada__bajada,.portada__nota{animation:tinta .14s calc(.95s + var(--d,0s)) both}
-  .portada__nota{--d:-.16s;--fin:var(--tinta-2)}.portada__bajada{--d:-.08s}
+  .lugar,.portada__bajada,.portada__nota,.portada .enlace{animation:tinta .14s calc(.95s + var(--d,0s)) both}
+  /* el título nunca cambia de color: Safari repite el color viejo después de cada punto naranja */
+  .portada h1 span{animation:dia .04s calc(.95s + var(--d,0s)) steps(1) backwards}
+  .portada__nota{--d:-.16s;--fin:var(--tinta-2)}.portada__bajada{--d:-.08s}.portada .enlace{--d:-.13s}
   .portada h1 span:nth-child(4){--d:-.02s}.portada h1 span:nth-child(3){--d:.03s}.portada h1 span:nth-child(2){--d:.08s}.portada h1 span:nth-child(1){--d:.12s}.lugar{--d:.17s}
   .rio{animation:rio .9s .6s both}
   .rio__trazos{animation:trazos .9s .6s both}
@@ -126,11 +128,15 @@ button,input{font:inherit;color:inherit}
 @keyframes sube{to{transform:translateY(-26%)}}
 @media (min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
   /* el texto cambia de color justo por donde pasa la luz */
-  .lugar,.portada h1 span,.portada__bajada,.portada__nota{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
+  .lugar,.portada__bajada,.portada__nota{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
+  @supports not (font:-apple-system-body){
+    .portada h1 span{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
+  }
 }
 @keyframes revela{0%,99%{color:#0000}100%{color:var(--fin,var(--tinta))}}
 @keyframes luz{from{--luz:-20vmax}to{--luz:120vmax}}
 @keyframes sale{from{transform:translateY(98%)}}
+@keyframes dia{from{filter:invert(1) hue-rotate(180deg)}}
 @keyframes tinta{from{color:var(--papel)}to{color:var(--fin,var(--tinta))}}
 @keyframes rio{0%{background-color:#0c0806;border-color:var(--papel)}30%{background-color:#a8400a}65%{background-color:#ffb866}}
 @keyframes trazos{0%{background-color:#f6dfb4}30%{background-color:#3a1406}}
