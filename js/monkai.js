@@ -38,11 +38,12 @@
   if (estira) {
     const barra = $('.deslizador', estira), control = $('.estira__control', estira), mesa = $('.estira__mesa', estira);
     control.hidden = false;
+    const chico = matchMedia('(max-width:900px)').matches;
     let sola = 0;
     const poner = px => {
       const libre = mesa.clientWidth;
       estira.style.setProperty('--px', Math.round(px));
-      estira.style.setProperty('--escala', Math.min(1, (libre - 14) / px).toFixed(4));
+      estira.style.setProperty('--escala', Math.min(chico ? 1 : 1.15, (libre - 14) / px).toFixed(4));
       barra.setAttribute('aria-valuetext', px < 420 ? 'Celular' : px < 600 ? 'Tableta' : 'Computadora');
     };
     const mover = (de, a, ms, luego) => {
@@ -57,10 +58,9 @@
     };
     barra.addEventListener('input', () => { sola++; poner(+barra.value); });
     addEventListener('resize', () => poner(+barra.value));
-    const chico = matchMedia('(max-width:900px)').matches;
     if (chico) barra.value = 270;
     poner(+barra.value);
-    if (!quieto.matches) alEntrar(mesa, () => chico ? mover(270, 720, 1500, () => mover(720, 300, 1400)) : mover(720, 270, 1600, () => mover(270, 640, 1500)));
+    if (!quieto.matches) alEntrar(mesa, () => chico ? mover(270, 720, 1500, () => mover(720, 300, 1400)) : mover(720, 270, 1600, () => mover(270, 720, 1500)));
   }
 
   /* ---------- El mostrador: tocar un producto lo manda a la bolsa ---------- */
@@ -147,6 +147,25 @@
       alEntrar(tablero, () => setTimeout(() => { if (!tocada) orden(true); }, 1100), '-30% 0px');
     }
   }
+
+  /* ---------- Quien llega de un salto encuentra los locales abiertos ---------- */
+  const obras = $$('.obra');
+  const abrir = () => {
+    let y = -1;
+    const mirar = () => {
+      if (scrollY !== y) { y = scrollY; setTimeout(mirar, 130); return; }
+      obras.forEach(o => {
+        const r = o.getBoundingClientRect(), p = $('.obra__persiana', o);
+        if (r.top > innerHeight || r.bottom < 0 || o.classList.contains('obra--abierta')) return;
+        const antes = getComputedStyle(p).transform;
+        o.classList.add('obra--abierta');
+        if (!quieto.matches) p.animate([{ transform: antes }, { transform: getComputedStyle(p).transform }], { duration: 650, easing: 'cubic-bezier(.3,.1,.3,1)' });
+      });
+    };
+    setTimeout(mirar, 130);
+  };
+  $$('a[href="#trabajos"]').forEach(a => a.addEventListener('click', abrir));
+  if (location.hash === '#trabajos') addEventListener('load', abrir);
 
   /* ---------- Un solo bucle para todo lo que sigue al scroll ---------- */
   const tareas = [];
@@ -253,24 +272,19 @@
     nube.className = 'bichitos';
     nube.setAttribute('aria-hidden', 'true');
     const azar = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i < (innerWidth < 900 ? 10 : 20); i++) {
+    for (let i = 0; i < (innerWidth < 900 ? 9 : 16); i++) {
       const b = document.createElement('i');
-      b.style.cssText = `left:${azar(2, 96)}%;top:${azar(3, 94)}%;--dx:${azar(-130, 130)}px;--dy:${azar(-90, 90)}px;--t:${azar(6, 13)}s;--b:${azar(3.5, 8)}s;animation-delay:-${azar(0, 9)}s,-${azar(0, 8)}s`;
+      b.style.cssText = `left:${azar(2, 96)}%;top:${azar(16, 62)}%;--dx:${azar(-90, 90)}px;--dy:${azar(-16, 16)}px;--t:${azar(6, 13)}s;--b:${azar(3.5, 8)}s;animation-delay:-${azar(0, 9)}s,-${azar(0, 8)}s`;
       nube.append(b);
     }
     noche.prepend(nube);
   }
 
   /* ---------- El cartel: el nombre del negocio recorre la página ---------- */
-  const escena = $('.escena');
   const cartel = $('.cartel');
   if (cartel) {
     cartel.innerHTML = '<input id="negocio" type="text" maxlength="28" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tu negocio">';
-    const pista = document.createElement('label');
-    pista.className = 'pista';
-    pista.htmlFor = 'negocio';
-    pista.innerHTML = '<span>Escribí acá el nombre de tu negocio</span><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M6 10c26-6 44 10 40 56M30 52l16 16 12-18"/></svg>';
-    escena.append(pista);
+    const pista = $('.pista');
 
     const campo = $('input', cartel);
     const enlaces = $$('a[href*="wa.me/"]').map(a => [a, decodeURIComponent(a.href.split('text=')[1] || '')]);

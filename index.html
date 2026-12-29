@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css?v=e41604">
+<link rel="stylesheet" href="css/estilo.css?v=5eec6b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,8 +73,9 @@
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
   </nav>
+  <a class="barra__wa" href="https://wa.me/5493624205620?text=Hola%2C%20vi%20la%20web%20de%20MONKAI%20y%20quiero%20hacer%20una%20consulta.%20Mi%20rubro%20es%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span><span class="barra__largo">Consultá por </span>WhatsApp</span></a>
   <details class="menu">
-    <summary aria-label="Menú"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"/></svg></summary>
+    <summary aria-label="Menú"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="menu__abrir" d="M3 7h22M3 14h22M3 21h22"/><path class="menu__cerrar" d="M5 5l18 18M23 5 5 23"/></svg></summary>
     <ul>
       <li><a href="#services">Servicios</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
@@ -83,7 +84,6 @@
       <li><a href="#contact">Contacto</a></li>
     </ul>
   </details>
-  <a class="barra__wa" href="https://wa.me/5493624205620?text=Hola%2C%20vi%20la%20web%20de%20MONKAI%20y%20quiero%20hacer%20una%20consulta.%20Mi%20rubro%20es%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Consultá por WhatsApp</span></a>
 </header>
 
 <main>
@@ -105,10 +105,12 @@
   <svg class="costanera" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 119C160 104 330 122 520 108 640 98 700 66 860 56 1040 45 1230 60 1470 36V160H-20Z" fill="currentColor" stroke="#1a1410" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
   <div class="escena">
     <img class="palmeras" src="img/palmeras.webp" srcset="img/palmeras-m.webp 400w, img/palmeras.webp 640w" sizes="(max-width:900px) 51vw, 24vw" width="640" height="960" alt="">
-    <img class="local" src="img/local.webp" srcset="img/local-m.webp 900w, img/local.webp 1500w" sizes="(max-width:900px) 122vw, 54vw" width="1500" height="1279" alt="" fetchpriority="high">
+    <img class="local" src="img/local.webp" srcset="img/local-m.webp 900w, img/local-i.webp 1210w, img/local.webp 1500w" sizes="(max-width:900px) 100vw, 54vw" width="1500" height="1279" alt="" fetchpriority="high">
+    <img class="local local--cartel" src="img/local.webp" srcset="img/local-m.webp 900w, img/local-i.webp 1210w, img/local.webp 1500w" sizes="(max-width:900px) 100vw, 54vw" width="1500" height="1279" alt="">
     <span class="persiana persiana--vidriera" aria-hidden="true"><i></i></span>
     <span class="persiana persiana--puerta" aria-hidden="true"><i></i></span>
     <div class="cartel"><span class="cartel__texto" aria-hidden="true">Tu negocio</span></div>
+    <label class="pista" for="negocio"><span>Escribí acá el nombre de tu negocio</span><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M6 10c26-6 44 10 40 56M30 52l16 16 12-18"/></svg></label>
   </div>
 </section>
 
@@ -231,7 +233,7 @@
 
 <section class="trabajos oscuro" id="trabajos">
   <h2>Trabajos</h2>
-  <p class="trabajos__bajada">Webs que podés abrir y recorrer.</p>
+  <p class="trabajos__bajada">Tres webs para abrir y recorrer, y un ejemplo para concesionarias.</p>
 
   <article class="obra" style="--a:#ec4899;--b:#f8dcff">
     <div class="obra__frente">
@@ -287,9 +289,9 @@
   <article class="obra obra--demo" style="--a:#8d857b;--b:#e9e2d6">
     <div class="obra__frente">
       <div class="obra__local">
-        <span class="obra__barra"><i></i><i></i><i></i><span>Demo</span></span>
+        <span class="obra__barra"><i></i><i></i><i></i><span>Venta de autos</span></span>
         <span class="obra__toldo"></span>
-        <span class="obra__vidrio"><picture><source media="(max-width:900px)" srcset="img/concesionaria-m.webp" width="720" height="364"><img src="img/concesionaria.webp" width="1280" height="647" alt="Portada de la demo de concesionaria" loading="lazy" decoding="async"></picture><span class="obra__persiana" aria-hidden="true"></span></span>
+        <span class="obra__vidrio"><picture><source media="(max-width:900px)" srcset="img/concesionaria-m.webp?v=2" width="720" height="298"><img src="img/concesionaria.webp?v=2" width="1280" height="531" alt="Foto principal de la web de ejemplo para una concesionaria" loading="lazy" decoding="async"></picture><span class="obra__persiana" aria-hidden="true"></span></span>
         <span class="obra__vereda"></span>
       </div>
     </div>
@@ -320,7 +322,7 @@
   <div class="antonela__texto">
     <img src="img/logo.svg" width="290" height="49" alt="MONKAI">
     <h2>Hola, soy Antonela</h2>
-    <p>Soy desarrolladora web, de Resistencia, Chaco. Antes de MONKAI trabajé más de un año y medio como desarrolladora en una empresa fintech, con sistemas web, paneles de administración y bases de datos.</p>
+    <p>Soy desarrolladora web, de Resistencia, Chaco. Antes de MONKAI trabajé más de un año y medio como desarrolladora en una empresa de tecnología financiera, con sistemas web, paneles de administración y bases de datos.</p>
     <p>En MONKAI hablás siempre con la misma persona: la que hace tu proyecto.</p>
   </div>
   <div class="ocaso" aria-hidden="true">
@@ -343,6 +345,7 @@
     <div><dt>¿Tengo que saber de tecnología?</dt><dd>No. Con contar cómo trabaja tu negocio alcanza para empezar.</dd></div>
     <div><dt>¿Es sólo para Resistencia?</dt><dd>No. También para el resto de Chaco, Corrientes y otras provincias, a distancia.</dd></div>
   </dl>
+  <div class="orilla" aria-hidden="true"></div>
 </section>
 
 <section class="contacto" id="contact">
@@ -375,6 +378,6 @@
 </footer>
 
 <a class="flotante" href="https://wa.me/5493624205620?text=Hola%2C%20vi%20la%20web%20de%20MONKAI%20y%20quiero%20hacer%20una%20consulta.%20Mi%20rubro%20es%3A%20" target="_blank" rel="noopener" aria-label="Consultá por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
-<script src="js/monkai.js?v=d314f8" data-rio="js/rio.js?v=75441a" defer></script>
+<script src="js/monkai.js?v=b446b3" data-rio="js/rio.js?v=75441a" defer></script>
 </body>
 </html>
