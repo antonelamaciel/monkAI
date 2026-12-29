@@ -134,66 +134,6 @@
     if (!quieto.matches) alEntrar(mesa, () => chico ? mover(270, 720, 1500, () => mover(720, 300, 1400)) : mover(720, 270, 1600, () => mover(270, 720, 1500)));
   }
 
-  /* ---------- El mostrador: tocar un producto lo manda a la bolsa ---------- */
-  const mostrador = $('.mostrador');
-  if (mostrador) {
-    const rubros = $('.rubros', mostrador), productos = $$('.producto', mostrador), dibujo = $('.bolsa__dibujo', mostrador), aviso = $('.bolsa p', mostrador), cargar = $('.cargar', mostrador);
-    rubros.hidden = false;
-    aviso.textContent = 'Tocá un producto y va a la bolsa.';
-    const cuenta = document.createElement('b');
-    cuenta.className = 'bolsa__cuenta';
-    cuenta.textContent = '0';
-    dibujo.append(cuenta);
-    let n = 0, ver = 'todo';
-
-    const reordenar = cambio => {
-      const antes = new Map(productos.filter(p => !p.hidden).map(p => [p, p.getBoundingClientRect()]));
-      cambio();
-      if (quieto.matches) return;
-      productos.filter(p => !p.hidden).forEach(p => {
-        const a = antes.get(p), b = p.getBoundingClientRect();
-        if (a) p.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        else $('svg', p).animate([{ transform: 'translateY(-70px) rotate(-14deg)', opacity: 0 }, { transform: 'translateY(0) scale(1.08,.88)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 520, easing: 'ease-in' });
-      });
-    };
-    const filtrar = () => productos.forEach(p => { p.hidden = 'reserva' in p.dataset || (ver !== 'todo' && p.dataset.rubro !== ver); });
-    rubros.addEventListener('click', e => {
-      const b = e.target.closest('[data-ver]');
-      if (!b) return;
-      ver = b.dataset.ver;
-      $$('[data-ver]', rubros).forEach(x => x.setAttribute('aria-pressed', x === b));
-      reordenar(filtrar);
-    });
-    cargar.addEventListener('click', () => {
-      const p = productos.find(x => 'reserva' in x.dataset);
-      if (!p) return;
-      reordenar(() => { delete p.dataset.reserva; ver = 'todo'; $$('[data-ver]', rubros).forEach(x => x.setAttribute('aria-pressed', x.dataset.ver === 'todo')); filtrar(); });
-      aviso.textContent = `Listo: «${$('span', p).textContent}» ya está en el catálogo.`;
-      if (!productos.some(x => 'reserva' in x.dataset)) cargar.hidden = true;
-    });
-    const sumar = p => {
-      n++; cuenta.textContent = n;
-      aviso.textContent = `${$('span', p).textContent} en la bolsa. ${n > 1 ? `Van ${n}.` : ''}`;
-      if (quieto.matches) return;
-      cuenta.animate([{ transform: 'scale(1.7)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.6,.4,1)' });
-      $('img', dibujo).animate([{ transform: 'none' }, { transform: 'translateY(5px) scale(1.06,.92)' }, { transform: 'translateY(-5px) scale(.97,1.05)' }, { transform: 'none' }], { duration: 420 });
-    };
-    productos.forEach(p => p.addEventListener('click', () => {
-      if (quieto.matches) return sumar(p);
-      const s = $('svg', p), a = s.getBoundingClientRect(), b = dibujo.getBoundingClientRect(), c = s.cloneNode(true);
-      c.setAttribute('class', 'vuela');
-      Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
-      document.body.append(c);
-      const x = b.left + b.width * .42 - a.left - a.width / 2, y = b.top + b.height * .2 - a.top - a.height / 2;
-      const v = c.animate([
-        { transform: 'none' },
-        { transform: `translate(${x * .45}px,${Math.min(0, y) - 90}px) rotate(${x < 0 ? -120 : 120}deg) scale(.9)`, offset: .45, easing: 'ease-in' },
-        { transform: `translate(${x}px,${y}px) rotate(${x < 0 ? -300 : 300}deg) scale(.28)` }
-      ], { duration: 720, easing: 'ease-out' });
-      v.onfinish = () => { c.remove(); sumar(p); };
-    }));
-  }
-
   /* ---------- Del cuaderno al sistema ---------- */
   const ordena = $('.ordena');
   if (ordena) {

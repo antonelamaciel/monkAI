@@ -227,37 +227,21 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .estira .ventana{box-shadow:none}
 }
 
-/* Mostrador: catálogo o tienda */
-.servicio--tienda{--toldo:clamp(84px,11vw,150px);position:relative;margin-top:clamp(20px,4vw,60px);padding-top:calc(var(--toldo) + clamp(44px,6vw,90px));background:var(--arena)}
-.servicio--tienda::before{content:"";position:absolute;left:0;right:0;top:-3px;height:var(--toldo);background:url(../img/toldo.svg) 50% 0/auto 100% repeat-x;border-top:5px solid var(--tinta)}
+/* Catálogo o tienda */
+.servicio--tienda{margin-top:clamp(20px,4vw,60px);background:var(--arena)}
+.servicio--tienda .boton--linea{margin-top:30px}
 .servicio--tienda .boton--linea:hover{background:var(--papel)}
-.mostrador{position:relative;min-width:0}
-.rubros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.rubros[hidden]{display:none}
-.rubros button{min-height:44px;padding:0 1.15em;border:2.5px solid var(--tinta);border-radius:99px;background:none;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
-.rubros button:hover{background:var(--papel)}
-.rubros button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
-.rubros .cargar{margin-left:auto;border-style:dashed}
-.estante{--fila:calc(clamp(80px,9.4vw,140px) + 74px);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--fila);min-height:calc(2*var(--fila));background:linear-gradient(#0000 calc(100% - 45px),var(--tinta) 0 calc(100% - 41px),#c9691c 0 calc(100% - 30px),var(--tinta) 0 calc(100% - 26px),#0000 0) 0 0/100% var(--fila) repeat-y}
-.producto{position:relative;display:grid;justify-items:center;align-content:end;padding:0 0 24px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.producto[hidden]{display:none}
-.producto svg{width:clamp(80px,9.4vw,140px);height:clamp(80px,9.4vw,140px);margin-bottom:21px;overflow:visible;stroke:var(--tinta);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none;transition:transform .35s var(--suave);transform-origin:50% 100%}
-.producto:hover svg{transform:translateY(-8px) rotate(-3deg)}
-.producto:active svg{transform:scale(1.06,.9)}
-.producto span{position:absolute;bottom:0;padding:3px 11px 4px;border:2.5px solid var(--tinta);border-radius:7px;background:var(--papel);font-weight:600;font-size:clamp(.84rem,1.1vw,1rem);line-height:1.25;white-space:nowrap}
-.producto:focus-visible{outline-offset:2px}
-.bolsa{display:flex;align-items:flex-end;gap:18px;margin-top:14px;font-weight:600;font-size:1.0625rem}
-.bolsa__dibujo{position:relative;flex:none;width:clamp(120px,13vw,184px)}
-.bolsa__cuenta{position:absolute;right:4%;top:8%;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border:3px solid var(--tinta);border-radius:99px;background:var(--papel);font:780 1.35rem/1 "Monkai Titulos",Outfit,sans-serif}
-.bolsa p{padding-bottom:14px;max-width:15em;line-height:1.3}
-.vuela{position:fixed;z-index:55;margin:0;pointer-events:none;stroke:var(--tinta);stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round;fill:none;overflow:visible}
+.tienda{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
 @media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:1fr minmax(300px,.42fr);gap:clamp(32px,3.6vw,60px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
 @media (max-width:900px){
-  .mostrador{margin-top:38px}
-  .estante{grid-template-columns:repeat(3,1fr)}
+  .tienda{margin-top:26px}
   .servicio .boton{padding-inline:1.2em;gap:.5em;font-size:1.0625rem}
-  .rubros{gap:7px}.rubros button{padding:0 .95em}.rubros .cargar{margin-left:0}
 }
+@media (prefers-reduced-motion:no-preference){
+  .tienda{animation:tienda-aparece 1.2s ease-out both,tienda-flota 7s ease-in-out infinite alternate}
+}
+@keyframes tienda-aparece{from{opacity:0}}
+@keyframes tienda-flota{to{transform:translateY(-8px)}}
 
 /* Del cuaderno al sistema */
 @font-face{font-family:"Letra De Mano";src:url(../fuentes/mano.woff2) format("woff2");font-display:swap}
