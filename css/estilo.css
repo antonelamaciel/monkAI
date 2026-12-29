@@ -381,13 +381,13 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .irupe{left:-48px;top:52px}
 }
 
-/* Antonela: el sol se pone en el río */
-.antonela{--rio:clamp(150px,26svh,260px);--arboles:clamp(40px,4.6vw,72px);--disco:min(43vw,66svh);position:relative;isolation:isolate;overflow:clip;min-height:min(108svh,1100px);padding:clamp(70px,8vw,130px) var(--margen) calc(var(--rio) + clamp(150px,13vw,210px));background:#000;color:var(--papel)}
-.antonela__texto{position:relative;z-index:4;max-width:min(47vw,680px)}
-.antonela__texto>img{width:clamp(190px,20vw,290px);margin-bottom:clamp(34px,5vw,72px)}
-.antonela h2{font-size:clamp(3.4rem,8vw,8.2rem);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
-.antonela p{margin-top:clamp(20px,2.4vw,34px);max-width:29em;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#f3e6cf}
-.antonela p+p{margin-top:18px;color:#fff;font-weight:600}
+/* Sección personal: el sol se pone en el río */
+.sobre{--rio:clamp(150px,26svh,260px);--arboles:clamp(40px,4.6vw,72px);--disco:min(43vw,66svh);position:relative;isolation:isolate;overflow:clip;min-height:min(108svh,1100px);padding:clamp(70px,8vw,130px) var(--margen) calc(var(--rio) + clamp(150px,13vw,210px));background:#000;color:var(--papel)}
+.sobre__texto{position:relative;z-index:4;max-width:min(47vw,680px)}
+.sobre__texto>img{width:clamp(190px,20vw,290px);margin-bottom:clamp(34px,5vw,72px)}
+.sobre h2{font-size:clamp(3.4rem,8vw,8.2rem);line-height:.86;letter-spacing:-.055em;margin-left:-.04em}
+.sobre p{margin-top:clamp(20px,2.4vw,34px);max-width:29em;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#f3e6cf}
+.sobre p+p{margin-top:18px;color:#fff;font-weight:600}
 .ocaso{position:absolute;inset:0;z-index:0;--papel-rio:#000}
 .ocaso .sol{width:var(--disco);right:9%;bottom:calc(var(--rio) - var(--disco)*.44)}
 .ocaso .rio{z-index:2;height:var(--rio);background:#000;border-color:#ffe6bd}
@@ -407,7 +407,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .aves path+path{animation-delay:-.6s}
   .nadador{animation:nada 46s linear infinite}
   @supports (animation-timeline:view()){
-    .antonela{view-timeline:--ocaso}
+    .sobre{view-timeline:--ocaso}
     .ocaso .sol{animation:pone linear both;animation-timeline:--ocaso;animation-range:entry 30% exit 40%}
     .aves{animation:cruza linear both;animation-timeline:--ocaso}
   }
@@ -419,10 +419,10 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @keyframes pone{from{transform:translateY(-46%)}to{transform:translateY(34%)}}
 @keyframes nada{from{transform:translateX(106vw)}to{transform:translateX(-14vw)}}
 @media (max-width:900px){
-  .antonela{--rio:170px;--disco:74vw;min-height:0;padding-bottom:calc(var(--rio) + 74vw)}
-  .antonela__texto{max-width:none}
-  .antonela h2{font-size:21vw}
-  .antonela__texto>img{width:200px}
+  .sobre{--rio:170px;--disco:74vw;min-height:0;padding-bottom:calc(var(--rio) + 74vw)}
+  .sobre__texto{max-width:none}
+  .sobre h2{font-size:21vw}
+  .sobre__texto>img{width:200px}
   .ocaso .sol{right:13vw}
   .costa{width:47vw}.costa--izq{left:-9vw}.costa--der{right:-10vw}
   .aves{top:auto;bottom:calc(var(--rio) + 52vw);right:52%}
