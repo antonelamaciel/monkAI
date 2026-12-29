@@ -455,7 +455,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 .contacto ul a:hover{text-decoration-color:var(--papel)}
 .contacto .orilla{bottom:-1px}
 @media (max-width:900px){
-  .contacto h2{font-size:17.6vw}
+  .contacto h2{font-size:clamp(12.4vw,calc(170vw / var(--largo,10)),17.6vw)}
   .contacto__sol{min-height:88svh;padding-block:72px 104px}
   .contacto ul{flex-direction:column;align-items:center;gap:0}
 }

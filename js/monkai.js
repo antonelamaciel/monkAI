@@ -283,6 +283,7 @@
     const aplicar = () => {
       nombre = campo.value.trim().replace(/\s+/g, ' ');
       raiz.classList.toggle('con-nombre', !!nombre);
+      raiz.style.setProperty('--largo', nombre.length || 10);
       $$('[data-negocio]').forEach(e => { e.textContent = nombre || e.dataset.negocio; });
       enlaces.forEach(([a, texto]) => {
         const t = nombre ? texto.replace(/^Hola, /, `Hola, soy de ${nombre}. `).replace(/\. (vi|quiero)/, (m, v) => '. ' + v[0].toUpperCase() + v.slice(1)) : texto;
