@@ -67,8 +67,6 @@ button,input{font:inherit;color:inherit}
 /* Portada */
 .portada{--w:min(54vw,94svh);--agua:clamp(120px,18svh,190px);--arboles:clamp(36px,4.2vw,64px);position:relative;isolation:isolate;overflow:clip;min-height:calc(100svh - var(--cabecera));padding:clamp(24px,4.6svh,64px) var(--margen) calc(var(--agua) + var(--arboles) + 6px);background:var(--papel)}
 .portada__texto{position:relative;z-index:5;max-width:min(49vw,690px)}
-.lugar{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .7em;font-weight:550;margin-bottom:clamp(14px,2.4svh,24px)}
-.lugar i{width:.62em;height:.62em;border-radius:50%;background:var(--naranja)}
 .portada h1{font-size:min(5.95vw,11svh);line-height:.93;letter-spacing:-.043em;font-weight:780;margin-left:-.04em}
 .portada h1 span{display:block;width:fit-content;white-space:nowrap;padding-block:.06em .22em;margin-block:-.06em -.22em;padding-right:.1em}
 .portada__bajada{margin-top:clamp(16px,2.8svh,28px);max-width:29em;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.42}
@@ -112,11 +110,11 @@ html:not(.js) .pista{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
   .noche{animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both}
   .sol{animation:sale 1.9s .2s cubic-bezier(.16,.8,.28,1) both}
-  .lugar,.portada__bajada,.portada__nota,.portada .enlace,.pista{animation:tinta .14s calc(.95s + var(--d,0s)) both}
+  .portada__bajada,.portada__nota,.portada .enlace,.pista{animation:tinta .14s calc(.95s + var(--d,0s)) both}
   /* el título nunca cambia de color: Safari repite el color viejo después de cada punto naranja */
   .portada h1 span{animation:dia .04s calc(.95s + var(--d,0s)) steps(1) backwards}
   .portada__nota{--d:-.16s;--fin:var(--tinta-2)}.portada__bajada{--d:-.08s}.portada .enlace{--d:-.13s}.pista{--d:-.25s}
-  .portada h1 span:nth-child(4){--d:-.02s}.portada h1 span:nth-child(3){--d:.03s}.portada h1 span:nth-child(2){--d:.08s}.portada h1 span:nth-child(1){--d:.12s}.lugar{--d:.17s}
+  .portada h1 span:nth-child(4){--d:-.02s}.portada h1 span:nth-child(3){--d:.03s}.portada h1 span:nth-child(2){--d:.08s}.portada h1 span:nth-child(1){--d:.12s}
   .rio{animation:rio .9s .6s both}
   .rio__trazos{animation:trazos .9s .6s both}
   .costanera{animation:tierra .5s .9s both}
@@ -133,7 +131,7 @@ html:not(.js) .pista{visibility:hidden}
 @media (min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
   /* el texto cambia de color justo por donde pasa la luz */
   .portada .enlace{--d:.03s}
-  .lugar,.portada__bajada,.portada__nota{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
+  .portada__bajada,.portada__nota{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
   @supports not (font:-apple-system-body){
     .portada h1 span{background:radial-gradient(circle at 72vw 76svh,var(--fin,var(--tinta)) calc(var(--luz) + 7vmax),var(--papel) 0) fixed;-webkit-background-clip:text;background-clip:text;animation:luz 1.7s .35s cubic-bezier(.4,.1,.5,1) both,revela 2.05s linear both}
   }
@@ -158,8 +156,32 @@ html:not(.js) .pista{visibility:hidden}
   .portada .orilla{left:-20px;right:-20px}
 }
 
+/* Banner de confianza: barra fina de punta a punta con cinta continua */
+.confianza{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);background:#000;color:var(--papel);padding:9px var(--margen);border-bottom:3px solid var(--naranja)}
+.confianza__fijo{flex:none;margin:0;font-weight:600;font-size:.94rem;line-height:1.2;color:var(--papel);white-space:nowrap}
+.confianza__ventana{flex:1;min-width:0;overflow:hidden;border-radius:4px}
+.confianza__ventana:focus-visible{outline:2px solid var(--naranja);outline-offset:4px}
+.confianza__track{display:flex;width:max-content;animation:cinta-avanza 64s linear infinite}
+.confianza__mitad{display:flex;align-items:center;gap:44px;padding:0 44px;flex:none}
+.confianza__item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:.94rem;font-weight:500;color:var(--papel)}
+.confianza__item img{display:block;width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
+.confianza__mas{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:700 1.2rem/1 Outfit,sans-serif;flex:none}
+.confianza:hover .confianza__track,.confianza:focus-within .confianza__track{animation-play-state:paused}
+@keyframes cinta-avanza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .confianza__track{animation:none}
+}
+@media (max-width:900px){
+  .confianza{flex-direction:column;align-items:stretch;gap:7px;padding:10px var(--margen) 12px}
+  .confianza__fijo{font-size:.84rem}
+  .confianza__mitad{gap:28px;padding:0 28px}
+  .confianza__item{font-size:.88rem;gap:8px}
+  .confianza__item img,.confianza__mas{width:28px;height:28px}
+  .confianza__mas{font-size:1.05rem}
+}
+
 /* Servicios */
-.servicios{position:relative;padding:clamp(42px,4.8vw,68px) 0 0}
+.servicios{position:relative;padding:clamp(20px,2vw,28px) 0 0}
 .servicios__titulo{padding-inline:var(--margen);margin-inline:auto;max-width:1240px;font-size:clamp(2.2rem,3.8vw,3.6rem);line-height:1.02;letter-spacing:-.04em}
 .servicio{padding:clamp(26px,3vw,44px) var(--margen)}
 .servicio h3{font-size:clamp(1.75rem,2.9vw,2.8rem);max-width:10em}
@@ -522,7 +544,6 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 
   .portada{--w:min(122vw,660px);--agua:128px;--arboles:44px;padding-top:24px;padding-bottom:calc(var(--w)*.852 + 4px);min-height:0}
   .portada__texto{max-width:none}
-  .lugar{font-size:.98rem;margin-bottom:12px}
   .portada h1{font-size:min(13.4vw,6rem);line-height:.95}
   .portada__bajada{margin-top:16px;line-height:1.38}
   .portada__acciones{gap:4px 24px;margin-top:20px}
