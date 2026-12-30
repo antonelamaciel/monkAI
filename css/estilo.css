@@ -453,9 +453,6 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .faq:has(details:hover) details:not(:hover){filter:blur(2.5px);opacity:.42}
   .faq details:hover{position:relative;z-index:2;transform:scale(1.03);border-color:rgba(254,120,5,.75);box-shadow:0 16px 36px rgba(0,0,0,.42)}
 
-  .proceso__item{transition:filter .28s ease,opacity .28s ease,transform .3s var(--suave)}
-  .proceso__lista:has(.proceso__item:hover) .proceso__item:not(:hover){filter:blur(2.5px);opacity:.42}
-  .proceso__lista .proceso__item:hover{position:relative;z-index:2;transform:scale(1.03);transform-origin:left center;background:var(--arena)}
 }
 
 /* Contacto: amanecer en círculo sobre fondo blanco, aire tech suave */

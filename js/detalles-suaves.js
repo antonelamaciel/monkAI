@@ -16,6 +16,18 @@
   }
 
   function abrir(d, caja) {
+    const grupo = d.classList.contains('proceso__det') ? d.closest('.proceso__lista') : d.closest('.faq');
+    if (grupo) {
+      grupo.querySelectorAll('details').forEach(otro => {
+        if (otro === d || !otro.open) return;
+        if (otro.classList.contains('proceso__det') && desktop.matches) return;
+        const cajaOtro = otro.querySelector('.desplegable__contenido');
+        if (otro._cerrando) return;
+        if (otro._anim) { otro._anim.cancel(); otro._anim = null; }
+        if (!cajaOtro || reduce.matches) { otro.open = false; return; }
+        cerrar(otro, cajaOtro);
+      });
+    }
     d._cerrando = false;
     d.open = true;
     const h = caja.scrollHeight;
