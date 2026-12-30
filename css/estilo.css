@@ -344,20 +344,31 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 .proceso h2{font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:.98;letter-spacing:-.045em;max-width:14em}
 .proceso__titulo p{margin-top:12px;max-width:48em;font-size:clamp(1.06rem,1.35vw,1.24rem);line-height:1.45;color:var(--tinta-2);text-wrap:pretty}
 .proceso__lista{list-style:none;margin:clamp(24px,3vw,36px) auto 0;padding:0;max-width:1060px;border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
-.proceso__item{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:22px;align-items:baseline;padding:clamp(16px,1.9vw,24px) 0;border-bottom:1px solid rgba(26,20,16,.18)}
+.proceso__item{border-bottom:1px solid rgba(26,20,16,.18)}
 .proceso__item:last-child{border-bottom:0}
+.proceso summary{list-style:none}
+.proceso summary::-webkit-details-marker{display:none}
 .proceso__num{display:inline-block;justify-self:start;font:780 2rem/1 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.03em;color:var(--tinta);box-shadow:inset 0 -.18em 0 var(--naranja);padding-bottom:.08em}
 .proceso__item h3{font-size:clamp(1.2rem,1.6vw,1.45rem);line-height:1.18;letter-spacing:-.025em;color:var(--tinta)}
-.proceso__item p{margin-top:7px;max-width:58em;font-size:clamp(1.01rem,1.18vw,1.12rem);line-height:1.52;color:var(--tinta)}
+.proceso__item p{font-size:clamp(1.01rem,1.18vw,1.12rem);line-height:1.52;color:var(--tinta)}
+@media (min-width:901px){
+  .proceso__item{padding:clamp(16px,1.9vw,24px) 0}
+  .proceso__summary{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:22px;align-items:baseline;pointer-events:none}
+  .proceso__summary::after{display:none}
+  .proceso__item p{margin:7px 0 0 calc(48px + 22px);max-width:58em}
+}
 @media (max-width:900px){
   .proceso{padding:34px var(--margen) 36px}
   .proceso h2{font-size:2.2rem}
   .proceso__titulo p{margin-top:10px;font-size:1rem;line-height:1.42}
   .proceso__lista{margin-top:18px}
-  .proceso__item{grid-template-columns:30px minmax(0,1fr);column-gap:12px;padding:13px 0}
+  .proceso__summary{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;column-gap:12px;align-items:center;min-height:56px;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .proceso__num{font-size:1.5rem}
   .proceso__item h3{font-size:1.15rem}
-  .proceso__item p{margin-top:6px;font-size:.98rem;line-height:1.48}
+  .proceso__summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:650 1.15rem/1 Outfit,sans-serif}
+  .proceso__det[open] .proceso__summary::after{content:"−"}
+  .proceso__summary:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px;border-radius:8px}
+  .proceso__item p{margin:0 0 16px 42px;font-size:.98rem;line-height:1.48}
 }
 
 /* Sección personal: el sol se pone en el río */
