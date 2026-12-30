@@ -159,12 +159,12 @@ html:not(.js) .pista{visibility:hidden}
 }
 
 /* Servicios */
-.servicios{position:relative;padding:clamp(38px,4.4vw,66px) 0 0}
-.servicios__titulo{padding-inline:var(--margen);font-size:clamp(2.3rem,5vw,5rem);line-height:.95;letter-spacing:-.045em;max-width:12em}
-.servicio{padding:clamp(28px,3.4vw,50px) var(--margen)}
+.servicios{position:relative;padding:clamp(42px,4.8vw,68px) 0 0}
+.servicios__titulo{padding-inline:var(--margen);margin-inline:auto;max-width:1240px;font-size:clamp(2.2rem,3.8vw,3.6rem);line-height:1.02;letter-spacing:-.04em}
+.servicio{padding:clamp(26px,3vw,44px) var(--margen)}
 .servicio h3{font-size:clamp(1.75rem,2.9vw,2.8rem);max-width:10em}
-.servicio__texto>p{margin-top:16px;font-size:clamp(1.0625rem,1.35vw,1.25rem);max-width:none}
-.servicio__texto ul{margin:22px 0 30px;display:grid;gap:10px;font-weight:500}
+.servicio__texto>p{margin-top:12px;font-size:clamp(1.06rem,1.3vw,1.2rem);line-height:1.48;max-width:30em;text-wrap:pretty}
+.servicio__texto ul{margin:16px 0 24px;display:grid;gap:8px;font-weight:500}
 .servicio__texto li{display:flex;gap:.75em;align-items:baseline}
 .servicio__texto li::before{content:"";flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--naranja)}
 /* Precio: la etiqueta que cuelga de cada servicio */
@@ -173,11 +173,14 @@ html:not(.js) .pista{visibility:hidden}
 .etiqueta__precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;font-weight:600;font-size:1.0625rem}
 .etiqueta__precio b{font:760 clamp(2rem,2.5vw,2.5rem)/1.05 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .etiqueta small{font-size:1rem;font-weight:500}
-.referencia{margin:14px var(--margen) clamp(36px,4vw,58px);font-size:.95rem;line-height:1.45;color:var(--tinta-2)}
+.referencia{margin:10px var(--margen) clamp(28px,3vw,44px);font-size:.95rem;line-height:1.45;color:var(--tinta-2)}
 .referencia[hidden]{display:none}
 .boton--linea{background:none;box-shadow:inset 0 0 0 2.5px var(--tinta)}
 .boton--linea:hover{background:var(--naranja);box-shadow:inset 0 0 0 2.5px var(--tinta),0 5px 0 var(--tinta)}
-@media (min-width:901px){.servicio--web{display:grid;grid-template-columns:minmax(340px,.68fr) 1fr;gap:clamp(28px,3.2vw,52px);align-items:center;padding-top:clamp(22px,2.4vw,36px)}}
+@media (min-width:901px){
+  .servicios__titulo{max-width:none}
+  .servicio--web{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,3.6vw,56px);align-items:center;padding-top:clamp(22px,2.4vw,34px)}
+}
 
 /* La ventana: el mismo marco del local, en toda la página */
 .ventana{border:3px solid var(--tinta);border-radius:16px;background:var(--papel);overflow:hidden}
@@ -228,11 +231,11 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Catálogo o tienda */
-.servicio--tienda{margin-top:clamp(10px,1.4vw,22px);background:var(--arena);overflow-x:clip}
+.servicio--tienda{margin-top:clamp(8px,1vw,16px);background:var(--arena);overflow-x:clip}
 .servicio--tienda .boton--linea:hover{background:var(--papel)}
 /* el dibujo trae aire transparente alrededor: se agranda para que llene su columna */
 .tienda{display:block;width:124%;max-width:1060px;height:auto;margin:-6% -12%;justify-self:center;pointer-events:none}
-@media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:1fr minmax(340px,.68fr);gap:clamp(28px,3.2vw,52px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
+@media (min-width:901px){.servicio--tienda{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,3.6vw,56px);align-items:center}.servicio--tienda .servicio__texto{order:2}}
 @media (max-width:900px){
   .tienda{width:136%;margin:14px -18% -8%}
   .servicio .boton{padding-inline:1.2em;gap:.5em;font-size:1.0625rem}
@@ -245,7 +248,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 
 /* Del cuaderno al sistema */
 @font-face{font-family:"Letra De Mano";src:url(../fuentes/mano.woff2) format("woff2");font-display:swap}
-.servicio--gestion{padding-bottom:clamp(26px,3vw,46px);overflow-x:clip}
+.servicio--gestion{padding-bottom:clamp(24px,2.6vw,38px);overflow-x:clip}
 .tablero__carpeta{position:absolute;right:18px;bottom:-26px;width:min(172px,28cqw);transition:transform .6s 1s cubic-bezier(.3,1.5,.5,1),opacity .2s 1s}
 .desorden .tablero__carpeta{transform:translateY(30px) scale(.6);opacity:0;transition-delay:0s}
 .ordena{min-width:0}
@@ -286,18 +289,18 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .papel{min-height:44px;padding:6px 12px}
   .desorden .papel{min-height:52px;font-size:1.3rem;width:62%;transform:translate(calc(var(--mx)*1cqw),calc(var(--my)*1px)) rotate(calc(var(--r)*1deg))}
 }
-.otra{padding:0 var(--margen) clamp(36px,4.2vw,62px);font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:740;font-size:clamp(1.7rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.otra{margin:0 auto;max-width:1200px;padding:clamp(8px,1vw,14px) var(--margen) clamp(34px,3.8vw,56px);font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:740;font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1.2;letter-spacing:-.03em;text-wrap:pretty}
 .otra a{text-decoration-color:var(--naranja);text-decoration-thickness:.09em;text-underline-offset:.16em}
 .otra a:hover{text-decoration-color:var(--tinta)}
 @media (min-width:901px){
-  .servicio--gestion{display:grid;grid-template-columns:minmax(340px,.68fr) 1fr;gap:clamp(28px,3.2vw,52px);align-items:center}
+  .servicio--gestion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,3.6vw,56px);align-items:center}
 }
 @media (max-width:900px){.ordena{margin-top:38px}.quien{margin-left:0}.quien button{padding:0 1em}}
 
 /* Trabajos: la hora de la siesta, luz entre las tablillas */
 .trabajos{position:relative;isolation:isolate;overflow:clip;background:var(--tinta);color:var(--papel);padding:clamp(40px,4.6vw,68px) var(--margen) clamp(42px,4.8vw,72px)}
 .trabajos::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(101deg,#0000 0 74px,#ffb45c14 76px 120px,#0000 124px 150px,#ffb45c0d 152px 176px,#0000 178px 260px)}
-.trabajos h2{font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:-.05em;margin-left:-.04em}
+.trabajos h2{font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:.98;letter-spacing:-.045em}
 .trabajos__bajada{max-width:21em;text-wrap:balance;margin-top:clamp(10px,1.3vw,18px);font-size:clamp(1.15rem,1.9vw,1.6rem)}
 .obra{display:grid;gap:22px;margin-top:clamp(26px,3.2vw,46px)}
 .obra__local{position:relative;display:block;color:inherit;text-decoration:none}
