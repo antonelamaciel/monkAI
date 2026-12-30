@@ -167,6 +167,9 @@ html:not(.js) .pista{visibility:hidden}
 .confianza__item img{display:block;width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
 .confianza__mas{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:700 1.2rem/1 Outfit,sans-serif;flex:none}
 .confianza:hover .confianza__track,.confianza:focus-within .confianza__track{animation-play-state:paused}
+.confianza__cta{display:inline-flex;align-items:center;gap:9px;min-height:40px;color:var(--naranja);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.confianza__cta:hover{color:#ffb866}
+.confianza__cta:focus-visible{outline:2px solid var(--papel);outline-offset:2px;border-radius:4px}
 @keyframes cinta-avanza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
   .confianza__track{animation:none}
