@@ -159,9 +159,9 @@ html:not(.js) .pista{visibility:hidden}
 }
 
 /* Servicios */
-.servicios{position:relative;padding:clamp(52px,6vw,92px) 0 0}
+.servicios{position:relative;padding:clamp(38px,4.4vw,66px) 0 0}
 .servicios__titulo{padding-inline:var(--margen);font-size:clamp(2.3rem,5vw,5rem);line-height:.95;letter-spacing:-.045em;max-width:12em}
-.servicio{padding:clamp(40px,5.2vw,78px) var(--margen)}
+.servicio{padding:clamp(28px,3.4vw,50px) var(--margen)}
 .servicio h3{font-size:clamp(1.75rem,2.9vw,2.8rem);max-width:10em}
 .servicio__texto>p{margin-top:16px;font-size:clamp(1.0625rem,1.35vw,1.25rem);max-width:none}
 .servicio__texto ul{margin:22px 0 30px;display:grid;gap:10px;font-weight:500}
@@ -177,7 +177,7 @@ html:not(.js) .pista{visibility:hidden}
 .referencia[hidden]{display:none}
 .boton--linea{background:none;box-shadow:inset 0 0 0 2.5px var(--tinta)}
 .boton--linea:hover{background:var(--naranja);box-shadow:inset 0 0 0 2.5px var(--tinta),0 5px 0 var(--tinta)}
-@media (min-width:901px){.servicio--web{display:grid;grid-template-columns:minmax(340px,.68fr) 1fr;gap:clamp(28px,3.2vw,52px);align-items:center}}
+@media (min-width:901px){.servicio--web{display:grid;grid-template-columns:minmax(340px,.68fr) 1fr;gap:clamp(28px,3.2vw,52px);align-items:center;padding-top:clamp(22px,2.4vw,36px)}}
 
 /* La ventana: el mismo marco del local, en toda la página */
 .ventana{border:3px solid var(--tinta);border-radius:16px;background:var(--papel);overflow:hidden}
@@ -228,7 +228,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Catálogo o tienda */
-.servicio--tienda{margin-top:clamp(16px,2.5vw,36px);background:var(--arena);overflow-x:clip}
+.servicio--tienda{margin-top:clamp(10px,1.4vw,22px);background:var(--arena);overflow-x:clip}
 .servicio--tienda .boton--linea:hover{background:var(--papel)}
 /* el dibujo trae aire transparente alrededor: se agranda para que llene su columna */
 .tienda{display:block;width:124%;max-width:1060px;height:auto;margin:-6% -12%;justify-self:center;pointer-events:none}
@@ -245,7 +245,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 
 /* Del cuaderno al sistema */
 @font-face{font-family:"Letra De Mano";src:url(../fuentes/mano.woff2) format("woff2");font-display:swap}
-.servicio--gestion{padding-bottom:clamp(40px,4.6vw,68px);overflow-x:clip}
+.servicio--gestion{padding-bottom:clamp(26px,3vw,46px);overflow-x:clip}
 .tablero__carpeta{position:absolute;right:18px;bottom:-26px;width:min(172px,28cqw);transition:transform .6s 1s cubic-bezier(.3,1.5,.5,1),opacity .2s 1s}
 .desorden .tablero__carpeta{transform:translateY(30px) scale(.6);opacity:0;transition-delay:0s}
 .ordena{min-width:0}
@@ -286,7 +286,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .papel{min-height:44px;padding:6px 12px}
   .desorden .papel{min-height:52px;font-size:1.3rem;width:62%;transform:translate(calc(var(--mx)*1cqw),calc(var(--my)*1px)) rotate(calc(var(--r)*1deg))}
 }
-.otra{padding:0 var(--margen) clamp(56px,6.5vw,94px);font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:740;font-size:clamp(1.7rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.otra{padding:0 var(--margen) clamp(36px,4.2vw,62px);font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:740;font-size:clamp(1.7rem,4vw,3.6rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
 .otra a{text-decoration-color:var(--naranja);text-decoration-thickness:.09em;text-underline-offset:.16em}
 .otra a:hover{text-decoration-color:var(--tinta)}
 @media (min-width:901px){
@@ -295,11 +295,11 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @media (max-width:900px){.ordena{margin-top:38px}.quien{margin-left:0}.quien button{padding:0 1em}}
 
 /* Trabajos: la hora de la siesta, luz entre las tablillas */
-.trabajos{position:relative;isolation:isolate;overflow:clip;background:var(--tinta);color:var(--papel);padding:clamp(54px,6.4vw,96px) var(--margen) clamp(60px,7vw,108px)}
+.trabajos{position:relative;isolation:isolate;overflow:clip;background:var(--tinta);color:var(--papel);padding:clamp(40px,4.6vw,68px) var(--margen) clamp(42px,4.8vw,72px)}
 .trabajos::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(101deg,#0000 0 74px,#ffb45c14 76px 120px,#0000 124px 150px,#ffb45c0d 152px 176px,#0000 178px 260px)}
 .trabajos h2{font-size:clamp(3rem,8vw,7rem);line-height:.9;letter-spacing:-.05em;margin-left:-.04em}
-.trabajos__bajada{max-width:21em;text-wrap:balance;margin-top:clamp(20px,3vw,44px);font-size:clamp(1.15rem,1.9vw,1.6rem)}
-.obra{display:grid;gap:26px;margin-top:clamp(40px,5vw,76px)}
+.trabajos__bajada{max-width:21em;text-wrap:balance;margin-top:clamp(10px,1.3vw,18px);font-size:clamp(1.15rem,1.9vw,1.6rem)}
+.obra{display:grid;gap:26px;margin-top:clamp(26px,3.2vw,46px)}
 .obra__local{position:relative;display:block;color:inherit;text-decoration:none}
 .obra__barra{display:flex;align-items:center;gap:8px;height:clamp(38px,3.6vw,50px);margin-inline:4.2%;padding-inline:16px;border:3px solid var(--papel);border-bottom:0;border-radius:16px 16px 0 0;font-weight:550;font-size:clamp(.88rem,1.05vw,1rem);background:var(--tinta)}
 .obra__barra i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--naranja)}
@@ -337,14 +337,14 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Cómo trabaja: pasos ilustrados sobre el atardecer */
-.proceso{position:relative;overflow:clip;background:#ffcf85;padding:clamp(54px,5.2vw,84px) var(--margen) clamp(66px,6vw,94px)}
+.proceso{position:relative;overflow:clip;background:#ffcf85;padding:clamp(42px,4.2vw,66px) var(--margen) clamp(50px,4.8vw,74px)}
 .proceso::before{content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:#ffb866;opacity:.55;pointer-events:none}
 .proceso__titulo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:relative;z-index:1}
 .proceso h2{font-size:clamp(2.2rem,3.8vw,3.6rem);line-height:.95;letter-spacing:-.045em;max-width:9em}
 .proceso__raya{position:relative;white-space:nowrap}
 .proceso__raya::after{content:"";position:absolute;left:.02em;right:.06em;bottom:-.06em;height:.13em;border-radius:99px;background:var(--naranja);transform:rotate(-1.2deg)}
 .proceso__titulo p{margin:0;max-width:24em;font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.45;color:var(--tinta-2)}
-.proceso__pasos{list-style:none;margin:clamp(34px,3.4vw,46px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.35vw,20px);position:relative;z-index:1}
+.proceso__pasos{list-style:none;margin:clamp(22px,2.4vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.35vw,20px);position:relative;z-index:1}
 .proceso__paso{--giro:-.35deg;--sube:0px;position:relative;background:var(--papel);border:3px solid var(--tinta);border-radius:16px;min-height:clamp(212px,18.5vw,256px);padding:clamp(34px,3vw,42px) clamp(16px,1.7vw,22px) clamp(18px,1.8vw,24px);display:flex;flex-direction:column;gap:12px;transform:rotate(var(--giro)) translateY(var(--sube));transition:transform .35s var(--suave)}
 .proceso__paso:nth-child(even){--giro:.35deg;--sube:8px}
 .proceso__paso:hover{transform:rotate(0) translateY(-3px)}
@@ -367,7 +367,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @keyframes paso-entra{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @media (max-width:900px){
   .proceso__bicho{display:none}
-  .proceso__pasos{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .proceso__pasos{grid-template-columns:1fr;gap:14px;margin-top:22px}
   .proceso__paso{--giro:0deg;--sube:0px;min-height:0;flex-direction:row;align-items:flex-start;gap:12px;padding:16px 14px 16px 16px}
   .proceso__paso:nth-child(even){--giro:0deg}
   .proceso__num{position:static;flex:none;width:34px;height:34px;font-size:.98rem;transform:none}
@@ -378,11 +378,11 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Sección personal: el sol se pone en el río */
-.sobre{--rio:clamp(140px,22svh,230px);--arboles:clamp(40px,4.6vw,72px);--disco:min(43vw,66svh);position:relative;isolation:isolate;overflow:clip;min-height:min(92svh,940px);padding:clamp(54px,6vw,96px) var(--margen) calc(var(--rio) + clamp(130px,11vw,180px));background:#000;color:var(--papel)}
+.sobre{--rio:clamp(130px,19svh,200px);--arboles:clamp(40px,4.6vw,72px);--disco:min(43vw,66svh);position:relative;isolation:isolate;overflow:clip;min-height:0;padding:clamp(42px,4.6vw,70px) var(--margen) calc(var(--rio) + clamp(86px,7.5vw,124px));background:#000;color:var(--papel)}
 .sobre__texto{position:relative;z-index:4;max-width:min(51vw,740px)}
-.sobre__texto>img{width:clamp(190px,20vw,290px);margin-bottom:clamp(26px,3.6vw,52px)}
+.sobre__texto>img{width:clamp(190px,20vw,290px);margin-bottom:clamp(18px,2.2vw,34px)}
 .sobre h2{font-size:clamp(2.6rem,5.2vw,5rem);line-height:.95;letter-spacing:-.045em;margin-left:-.03em}
-.sobre p{margin-top:clamp(16px,1.8vw,26px);max-width:31em;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#f3e6cf}
+.sobre p{margin-top:clamp(12px,1.4vw,20px);max-width:31em;font-size:clamp(1.0625rem,1.4vw,1.3rem);color:#f3e6cf}
 .sobre p+p{margin-top:18px;color:#fff;font-weight:600}
 .ocaso{position:absolute;inset:0;z-index:0;--papel-rio:#000}
 .ocaso .sol{width:var(--disco);right:9%;bottom:calc(var(--rio) - var(--disco)*.44)}
@@ -415,7 +415,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @keyframes pone{from{transform:translateY(-46%)}to{transform:translateY(34%)}}
 @keyframes nada{from{transform:translateX(106vw)}to{transform:translateX(-14vw)}}
 @media (max-width:900px){
-  .sobre{--rio:170px;--disco:74vw;min-height:0;padding-bottom:calc(var(--rio) + 74vw)}
+  .sobre{--rio:150px;--disco:70vw;min-height:0;padding-bottom:calc(var(--rio) + 58vw)}
   .sobre__texto{max-width:none}
   .sobre h2{font-size:13vw}
   .sobre__texto>img{width:200px}
@@ -425,10 +425,10 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 }
 
 /* Preguntas: de noche, con bichitos de luz */
-.preguntas{--agua:0px;--arboles:clamp(40px,4.6vw,72px);--vuelo:clamp(120px,12vw,190px);position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--papel);padding:clamp(56px,6.4vw,98px) var(--margen) calc(var(--vuelo) + var(--arboles)*.4)}
+.preguntas{--agua:0px;--arboles:clamp(40px,4.6vw,72px);--vuelo:clamp(74px,7.4vw,112px);position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--papel);padding:clamp(42px,4.6vw,70px) var(--margen) calc(var(--vuelo)*.55 + var(--arboles)*.4)}
 .preguntas h2{font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:.95;letter-spacing:-.045em}
-.preguntas .faq{margin-top:clamp(26px,3vw,44px)}
-.preguntas details{padding:clamp(18px,2vw,28px) 0;border-top:2px solid #4a3a2c}
+.preguntas .faq{margin-top:clamp(16px,1.8vw,26px)}
+.preguntas details{padding:clamp(14px,1.6vw,22px) 0;border-top:2px solid #4a3a2c}
 .preguntas details:last-child{border-bottom:2px solid #4a3a2c}
 .preguntas summary{display:flex;justify-content:space-between;align-items:baseline;gap:1em;cursor:pointer;list-style:none;font:720 clamp(1.55rem,2.9vw,2.9rem)/1.02 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.04em;text-wrap:balance}
 .preguntas summary::-webkit-details-marker{display:none}
@@ -449,7 +449,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 /* Contacto: vuelve a amanecer */
 .contacto{--arboles:clamp(46px,5.4vw,84px);position:relative;isolation:isolate;overflow:clip;background:#000;text-align:center;view-timeline:--alba}
 .contacto__banda{position:absolute;inset:0;background:var(--c)}
-.contacto__sol{position:relative;display:grid;align-content:center;min-height:min(86svh,820px);padding:clamp(64px,7vw,108px) var(--margen) clamp(96px,10vw,150px);background:var(--naranja)}
+.contacto__sol{position:relative;display:grid;align-content:center;min-height:min(76svh,700px);padding:clamp(52px,5.6vw,84px) var(--margen) clamp(64px,6.4vw,94px);background:var(--naranja)}
 .contacto h2 span{display:block}
 .contacto h2{font-family:"Monkai Titulos Tinta","Monkai Titulos",Outfit,sans-serif;font-size:clamp(2.8rem,7vw,6.8rem);line-height:.92;letter-spacing:-.045em;max-width:11em;margin-inline:auto;overflow-wrap:anywhere}
 .contacto__sol>p{margin:clamp(20px,2.6vw,36px) 0 clamp(24px,2.6vw,36px);font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:500}
@@ -461,7 +461,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 .contacto .orilla{bottom:-1px}
 @media (max-width:900px){
   .contacto h2{font-size:clamp(2.2rem,calc(140vw / var(--largo,10)),5.2rem)}
-  .contacto__sol{min-height:88svh;padding-block:72px 104px}
+  .contacto__sol{min-height:72svh;padding-block:52px 76px}
   .contacto ul{flex-direction:column;align-items:center;gap:0}
 }
 .qr{display:none}
@@ -477,11 +477,11 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @keyframes alba{from{clip-path:circle(0vmax at 50% 48%)}30%{clip-path:circle(calc(17vmax + var(--mas,0vmax)*.5) at 50% 48%)}to{clip-path:circle(calc(96vmax + var(--mas,0vmax)) at 50% 48%)}}
 
 /* Pie: el sol vuelve a ser el punto del logo */
-.pie{position:relative;overflow:clip;background:var(--negro);color:#fff;padding:clamp(44px,5vw,78px) var(--margen) clamp(84px,4.4vw,52px);view-timeline:--pie}
+.pie{position:relative;overflow:clip;background:var(--negro);color:#fff;padding:clamp(34px,3.6vw,54px) var(--margen) clamp(72px,3.6vw,42px);view-timeline:--pie}
 .pie__logo{position:relative}
-.pie__logo img{width:100%}
+.pie__logo img{width:min(100%,760px)}
 .pie__punto{position:absolute;left:28.43%;top:14%;width:3.84%;aspect-ratio:1;margin:-1.92% 0 0 -1.92%;border-radius:50%;background:url(../img/sol.svg) center/100%}
-.pie__datos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(36px,4.5vw,70px);padding-right:90px;font-size:1.0625rem;color:#f3e6cf}
+.pie__datos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(20px,2.4vw,34px);padding-right:90px;font-size:1.0625rem;color:#f3e6cf}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .pie__punto{animation:vuelve linear both;animation-timeline:--pie;animation-range:entry 10% entry 96%}
