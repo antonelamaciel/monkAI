@@ -39,8 +39,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css?v=20261230b">
+<link rel="stylesheet" href="css/estilo.css?v=20261230c">
 <link rel="stylesheet" href="css/cookies.css">
+<link rel="stylesheet" href="/css/footer.css?v=20261230">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -400,19 +401,42 @@
 </main>
 
 <footer class="pie oscuro">
-  <div class="pie__logo"><img src="img/logo.svg" width="1136" height="192" alt="MONKAI" loading="lazy"></div>
-  <div class="pie__datos">
-    <p>Soluciones web</p>
-    <p>Resistencia, Chaco, Argentina</p>
-    <p>© MONKAI</p>
+  <div class="pie__grid">
+    <div class="pie__marca">
+      <a class="pie__logo" href="/" aria-label="MONKAI, ir al inicio"><img src="/img/logo.svg" alt="MONKAI" width="200" height="34" loading="lazy"></a>
+      <p class="pie__frase">Páginas web, tiendas online y sistemas para comercios, profesionales y pymes.</p>
+      <p class="pie__lugar">Resistencia, Chaco, Argentina</p>
+    </div>
+    <nav class="pie__col pie__nav" aria-label="Navegación del sitio">
+      <h2 class="pie__titulo">Navegación</h2>
+      <ul class="pie__lista">
+        <li><a href="/#services">Servicios</a></li>
+        <li><a href="/#trabajos">Trabajos</a></li>
+        <li><a href="/#proceso">Cómo trabaja</a></li>
+        <li><a href="/#preguntas">Preguntas</a></li>
+        <li><a href="/#contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="pie__col pie__contacto">
+      <h2 class="pie__titulo">Contacto y redes</h2>
+      <a class="pie__boton" href="https://wa.me/5493624205620?text=Hola%2C%20vi%20la%20web%20de%20MONKAI%20y%20quiero%20hacer%20una%20consulta.%20Mi%20rubro%20es%3A%20" target="_blank" rel="noopener">Consultá por WhatsApp</a>
+      <ul class="pie__lista">
+        <li><a href="mailto:monkaicode@gmail.com">monkaicode@gmail.com</a></li>
+        <li><a href="tel:+5493624205620">+54 9 362 420-5620</a></li>
+        <li><a href="https://www.instagram.com/monkai_code" target="_blank" rel="noopener" aria-label="Instagram de MONKAI: @monkai_code">Instagram · @monkai_code</a></li>
+      </ul>
+    </div>
   </div>
-  <nav class="pie__legal" aria-label="Legales">
-    <a href="/aviso-legal.html">Aviso legal</a>
-    <a href="/privacidad.html">Política de privacidad</a>
-    <a href="/terminos.html">Términos y condiciones</a>
-    <a href="/cookies.html">Política de cookies</a>
-    <a href="/reembolsos.html">Política de reembolsos</a>
-  </nav>
+  <div class="pie__base">
+    <nav class="pie__legal" aria-label="Información legal">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Política de privacidad</a>
+      <a href="/terminos.html">Términos y condiciones</a>
+      <a href="/cookies.html">Política de cookies</a>
+      <a href="/reembolsos.html">Política de reembolsos</a>
+    </nav>
+    <p class="pie__copy">© MONKAI</p>
+  </div>
 </footer>
 
 <a class="flotante" href="https://wa.me/5493624205620?text=Hola%2C%20vi%20la%20web%20de%20MONKAI%20y%20quiero%20hacer%20una%20consulta.%20Mi%20rubro%20es%3A%20" target="_blank" rel="noopener" aria-label="Consultá por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
