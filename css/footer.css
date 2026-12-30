@@ -7,16 +7,20 @@ footer.pie ul{list-style:none;margin:0;padding:0}
 footer.pie p,footer.pie li{margin:0}
 footer.pie a{color:#fffbf0;text-decoration:none;background:none;border:0;padding:0;font:inherit}
 footer.pie a:focus-visible{outline:3px solid #fe7805;outline-offset:3px;border-radius:6px}
-.pie__grid{max-width:1280px;margin:0 auto;display:grid;gap:clamp(24px,3vw,40px)}
-.pie__logo{display:inline-flex;width:fit-content;padding-block:6px}
+footer.pie summary{list-style:none}
+footer.pie summary::-webkit-details-marker{display:none}
+footer.pie summary::marker{content:""}
+.pie__grid{max-width:1280px;margin:0 auto;display:grid}
+footer.pie .pie__logo{display:inline-flex;width:fit-content;padding-block:6px}
 .pie__logo img{display:block;width:clamp(168px,15vw,204px);height:auto}
 footer.pie .pie__frase{margin-top:14px;max-width:27em;font-size:1.04rem;line-height:1.5;color:#f3e6cf}
 footer.pie .pie__lugar{margin-top:8px;font-size:.94rem;color:#ffe6bd}
+footer.pie .pie__red{display:inline-flex;align-items:center;min-height:40px;margin-top:2px;font-size:.96rem;color:#fffbf0;text-decoration:underline;text-decoration-color:#fe7805;text-decoration-thickness:2px;text-underline-offset:4px}
 footer.pie .pie__titulo{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-family:"Monkai Titulos",Outfit,sans-serif;font-weight:700;font-size:1.08rem;line-height:1.2;letter-spacing:-.01em;color:#ffe6bd}
 footer.pie .pie__titulo::before{content:"";flex:none;width:14px;height:4px;border-radius:99px;background:#fe7805}
 footer.pie .pie__lista{display:flex;flex-direction:column;align-items:flex-start}
 footer.pie .pie__lista a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;color:#fffbf0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
-footer.pie .pie__lista a:hover,footer.pie .pie__legal a:hover{text-decoration-color:#fe7805}
+footer.pie .pie__lista a:hover,footer.pie .pie__legal a:hover,footer.pie .pie__red:hover{text-decoration-color:#fe7805}
 footer.pie .pie__boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:8px;padding:10px 22px;border:3px solid #fe7805;border-radius:99px;background:#fe7805;color:#1a1410;font-weight:650;font-size:1rem;line-height:1.2;text-align:center;transition:transform .2s ease,background .2s ease}
 footer.pie .pie__boton:hover{background:#ffe6bd;border-color:#ffe6bd;color:#1a1410;text-decoration:none}
 footer.pie a.pie__boton:focus-visible{outline-color:#fffbf0;outline-offset:4px}
@@ -26,17 +30,29 @@ footer.pie .pie__legal a{display:inline-flex;align-items:center;min-height:44px;
 footer.pie .pie__copy{font-size:.94rem;color:#f3e6cf;white-space:nowrap}
 @media (min-width:901px){
   .pie__grid{grid-template-columns:minmax(0,1.3fr) minmax(170px,.75fr) minmax(0,1.1fr);align-items:start;gap:clamp(32px,4vw,64px)}
+  footer.pie summary.pie__titulo{pointer-events:none}
+  footer.pie .pie__grupo--legal .pie__titulo{display:none}
+  .pie__grupo--legal{display:block}
   .pie__contacto{justify-self:end;width:100%;max-width:360px}
   .pie__base{padding-right:76px}
 }
 @media (max-width:900px){
-  footer.pie{padding-top:28px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
-  .pie__grid{gap:22px}
-  footer.pie .pie__nav .pie__lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;width:100%;max-width:440px}
-  footer.pie .pie__contacto{width:100%}
-  footer.pie .pie__boton{width:100%;max-width:440px;margin-bottom:6px}
-  .pie__base{flex-direction:column;align-items:stretch;gap:8px;margin-top:22px;padding-top:14px}
-  footer.pie .pie__legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+  footer.pie{padding-top:22px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .pie__grid{margin-top:12px;gap:0}
+  footer.pie .pie__frase{margin-top:8px;font-size:.98rem;line-height:1.42}
+  footer.pie .pie__lugar{margin-top:4px;font-size:.9rem}
+  footer.pie .pie__red{margin-top:2px;font-size:.95rem}
+  footer.pie .pie__grupo{border-top:1px solid rgba(255,251,240,.18)}
+  footer.pie summary.pie__titulo{min-height:48px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  footer.pie summary.pie__titulo::after{content:"+";margin-left:auto;flex:none;font:600 1.35rem/1 Outfit,sans-serif;color:#fe7805}
+  footer.pie details[open]>summary.pie__titulo::after{content:"−"}
+  footer.pie summary.pie__titulo:focus-visible{outline:3px solid #fe7805;outline-offset:-3px;border-radius:6px}
+  .pie__grupo nav,.pie__grupo div{padding-bottom:12px}
+  .pie__contacto div .pie__lista a{font-size:.98rem}
+  footer.pie .pie__boton{width:100%;max-width:440px;margin-bottom:4px}
+  .pie__base{display:block;margin-top:0;padding-top:0;border-top:0}
+  footer.pie .pie__grupo--legal{border-top:1px solid rgba(255,251,240,.18)}
+  footer.pie .pie__legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding-bottom:6px}
   footer.pie .pie__legal a{font-size:.9rem}
-  footer.pie .pie__copy{margin-top:6px}
+  footer.pie .pie__copy{margin-top:4px;font-size:.9rem}
 }
