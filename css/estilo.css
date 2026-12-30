@@ -371,13 +371,13 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 .sobre__cuerpo{margin-top:18px;max-width:58em}
 .sobre__cuerpo p{margin:0;font-size:clamp(1.04rem,1.35vw,1.24rem);line-height:1.56;color:#f3e6cf}
 .sobre__cuerpo p+p{margin-top:12px}
-.ocaso{position:relative;left:auto;right:auto;bottom:auto;top:auto;z-index:1;height:clamp(260px,36svh,390px);margin:clamp(24px,3vw,40px) calc(-1*var(--margen)) 0;background:#000;overflow:clip;--papel-rio:#000}
+.ocaso{position:relative;left:auto;right:auto;bottom:auto;top:auto;z-index:1;height:clamp(290px,31vw,480px);margin:clamp(18px,2.2vw,28px) calc(-1*var(--margen)) 0;background:#000;overflow:clip;--papel-rio:#000}
 .ocaso .sol{width:var(--disco);right:9%;bottom:calc(var(--rio) - var(--disco)*.44)}
 .ocaso .rio{z-index:2;height:var(--rio);background:#000;border-color:#ffe6bd}
 .ocaso .rio__trazos{background:#ffe6bd}
 .ocaso .rio__reflejo{width:calc(var(--disco)*1.3);right:calc(9% - var(--disco)*.15)}
 .ocaso .orilla{bottom:calc(var(--rio) - 3px);background-position-x:62%}
-.costa{position:absolute;z-index:3;bottom:-8px;width:clamp(210px,25vw,400px)}
+.costa{position:absolute;z-index:3;bottom:10px;width:clamp(210px,25vw,400px)}
 .costa--izq{left:-3vw;width:clamp(180px,18.5vw,310px)}
 .costa--der{right:-4vw}
 .aves{position:absolute;z-index:1;right:46%;top:24%;width:clamp(90px,10vw,150px);fill:none;stroke:#ffe6bd;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
@@ -408,7 +408,7 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .sobre__cuerpo{margin-top:14px;max-width:none}
   .sobre__cuerpo p{font-size:1rem;line-height:1.5}
   .sobre__cuerpo p+p{margin-top:10px}
-  .ocaso{height:280px;margin-top:24px}
+  .ocaso{height:270px;margin-top:18px}
   .ocaso .sol{right:13vw}
   .costa{width:47vw}.costa--izq{left:-9vw}.costa--der{right:-10vw}
   .aves{top:auto;bottom:calc(var(--rio) + 34vw);right:52%}
