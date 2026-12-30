@@ -412,17 +412,17 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 
 /* Preguntas: de noche, con bichitos de luz */
 .preguntas{--agua:0px;--arboles:clamp(40px,4.6vw,72px);--vuelo:clamp(48px,4.8vw,72px);position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--papel);padding:clamp(44px,4.8vw,76px) var(--margen) calc(var(--vuelo) + 14px)}
-.preguntas h2{position:relative;font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.045em}
-.preguntas .faq{position:relative;margin-top:clamp(22px,2.4vw,34px);max-width:980px}
+.preguntas h2{position:relative;margin-inline:auto;max-width:980px;font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.045em;text-align:center}
+.preguntas .faq{position:relative;margin:clamp(22px,2.4vw,34px) auto 0;max-width:980px}
 .preguntas details{background:#14100d;border:2.5px solid rgba(255,251,240,.18);border-radius:16px;padding:0 20px;margin-top:12px}
 .preguntas details:first-child{margin-top:0}
 .preguntas details[open]{border-color:var(--naranja)}
-.preguntas summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font:700 clamp(1.18rem,1.65vw,1.42rem)/1.2 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.025em;color:var(--papel)}
+.preguntas summary{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;cursor:pointer;list-style:none;font:700 clamp(1.18rem,1.65vw,1.42rem)/1.2 "Monkai Titulos",Outfit,sans-serif;letter-spacing:-.025em;color:var(--papel)}
 .preguntas summary::-webkit-details-marker{display:none}
 .preguntas summary::after{content:'+';flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:600 1.25rem/1 Outfit,sans-serif}
 .preguntas details[open] summary::after{content:'−'}
 .preguntas summary:focus-visible{outline:3px solid var(--naranja);outline-offset:-3px;border-radius:10px}
-.preguntas .faq p{margin:0 0 18px;max-width:50em;font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.5;color:#f3e6cf}
+.preguntas .faq p{text-align:left;margin:0 0 18px;max-width:50em;font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.5;color:#f3e6cf}
 .bichitos{position:absolute;left:0;right:0;bottom:0;height:var(--vuelo);z-index:-1;overflow:hidden;pointer-events:none}
 .bichitos i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff0c4;box-shadow:0 0 6px 2px #ffc46b,0 0 26px 11px #fe780570;animation:vaga var(--t) ease-in-out infinite alternate,brilla var(--b) ease-in-out infinite}
 @keyframes vaga{to{transform:translate(var(--dx),var(--dy))}}
