@@ -337,6 +337,8 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
   .obra:nth-of-type(even) .obra__texto{justify-self:end}
 }
 
+.desplegable__contenido{overflow:hidden}
+
 /* Cómo trabaja: pasos claros, sin tarjetas, con jerarquía tipográfica */
 .proceso{position:relative;background:var(--arena);padding:clamp(44px,5vw,74px) var(--margen)}
 .proceso__titulo{max-width:1060px;margin:0 auto}
