@@ -443,6 +443,18 @@ html:not(.js) .estira .ventana{width:100%;border-radius:16px;transform:none;left
 @keyframes vaga{to{transform:translate(var(--dx),var(--dy))}}
 @keyframes brilla{0%,55%,100%{opacity:0}20%,35%{opacity:1}}
 
+
+/* Foco con mouse: resalta el grupo bajo el cursor y desenfoca suavemente los demás */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .faq details{transition:filter .28s ease,opacity .28s ease,transform .3s var(--suave),border-color .3s ease,box-shadow .3s ease}
+  .faq:has(details:hover) details:not(:hover){filter:blur(2.5px);opacity:.42}
+  .faq details:hover{position:relative;z-index:2;transform:scale(1.03);border-color:rgba(254,120,5,.75);box-shadow:0 16px 36px rgba(0,0,0,.42)}
+
+  .proceso__item{transition:filter .28s ease,opacity .28s ease,transform .3s var(--suave)}
+  .proceso__lista:has(.proceso__item:hover) .proceso__item:not(:hover){filter:blur(2.5px);opacity:.42}
+  .proceso__lista .proceso__item:hover{position:relative;z-index:2;transform:scale(1.03);transform-origin:left center;background:var(--arena)}
+}
+
 /* Contacto: amanecer en círculo sobre fondo blanco, aire tech suave */
 .contacto{--arboles:clamp(40px,4.6vw,72px);position:relative;isolation:isolate;overflow:clip;background:#000;color:var(--tinta);view-timeline:--alba}
 .contacto__banda{position:absolute;inset:0;background:var(--c)}
