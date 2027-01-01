@@ -165,6 +165,7 @@ html:not(.js) .pista{visibility:hidden}
 .confianza__mitad{display:flex;align-items:center;gap:44px;padding:0 44px;flex:none}
 .confianza__item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:.94rem;font-weight:500;color:var(--papel)}
 .confianza__item img{display:block;width:32px;height:32px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
+.confianza__item--casa img{object-fit:cover;object-position:50% 68%}
 .confianza__mas{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--naranja);color:var(--tinta);font:700 1.2rem/1 Outfit,sans-serif;flex:none}
 .confianza:hover .confianza__track,.confianza:focus-within .confianza__track{animation-play-state:paused}
 .confianza__cta{display:inline-flex;align-items:center;gap:9px;min-height:40px;color:var(--naranja);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
